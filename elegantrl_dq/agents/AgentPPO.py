@@ -7,6 +7,14 @@ from elegantrl_dq.agents.model_pool import *
 """agent.py"""
 
 
+def recurrent_minibatches(indices, batch_size, sequence_length):
+    if batch_size < sequence_length or batch_size % sequence_length:
+        raise ValueError('batch_size must be a positive multiple of sequence_length')
+    count = batch_size // sequence_length
+    for start in range(0, len(indices) - count + 1, count):
+        yield indices[start:start + count]
+
+
 class AgentPPO:
     def __init__(self):
         super().__init__()
@@ -238,6 +246,7 @@ class AgentPPO:
                 torch.save(self.act.state_dict(), act_save_path)
             if self.cri is not None and not self.if_share_network:
                 torch.save(self.cri.state_dict(), cri_save_path)
+            return
         elif (self.act is not None) and os.path.exists(act_save_path):
             load_torch_file(self.act, act_save_path)
             if os.path.exists(act_optimizer_save_path):
@@ -1330,8 +1339,7 @@ class MultiEnvDiscretePPO(AgentPPO):
             indices = np.arange(buf_len)
             for _ in range(repeat_times):
                 np.random.shuffle(indices)
-                for nbatch in range(0, int(buf_len*self.sequence_length/batch_size)):
-                    mb_indices = indices[nbatch:nbatch + int(batch_size/self.sequence_length)]
+                for mb_indices in recurrent_minibatches(indices, batch_size, self.sequence_length):
                     state = buf_state[mb_indices]
                     if self.use_extra_state_for_critic:
                         state_extra = buf_state_extra[mb_indices]

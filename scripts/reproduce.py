@@ -180,6 +180,23 @@ def evaluate(options):
     print(f'Results: {output}', flush=True)
 
 
+class LocalTrainingLog:
+    def __init__(self, directory):
+        self.directory = directory
+
+    def log(self, values, step):
+        data = {key: value.item() if isinstance(value, np.generic) else value for key, value in values.items()}
+        data.update(steps=int(step), timestamp=time.time())
+        with (self.directory / 'metrics.jsonl').open('a') as stream:
+            stream.write(json.dumps(data, allow_nan=False) + '\n')
+
+    def save(self, path):
+        pass
+
+    def finish(self):
+        pass
+
+
 def train(options):
     from scripts.demo import build_args
     from elegantrl_dq.train.run import train_and_evaluate
@@ -189,8 +206,10 @@ def train(options):
     if not torch.cuda.is_available():
         raise RuntimeError('CUDA is required for this GPU training verification')
     directory = ROOT / 'reproduction_runs' / options.run_name
-    if directory.exists():
-        raise FileExistsError(f'Choose a new --run-name; preserving existing run: {directory}')
+    if directory.exists() and not options.resume:
+        raise FileExistsError(f'Choose a new --run-name or --resume: {directory}')
+    if options.resume and not (directory / 'progress.json').exists():
+        raise FileNotFoundError('A resumable run requires progress.json')
     if options.target_step <= options.num_envs * 2 * 128:
         raise ValueError('--target-step must exceed num-envs * 2 robots * 128 steps')
     args = build_args(options.num_envs, options.eval_envs, options.seed, OPPONENTS[options.opponent])
@@ -200,11 +219,43 @@ def train(options):
     config.target_step = options.target_step
     config.batch_size = options.batch_size
     config.eval_times = options.eval_episodes
-    config.eval_gap = 0
+    config.eval_gap = options.eval_gap
     config.num_threads = options.threads
     config.if_print_time = True
+    args.time_limit_seconds = options.max_minutes * 60 if options.max_minutes else None
+    args.initial_steps = 0
+    if options.resume:
+        previous_config = json.loads((directory / 'config.json').read_text())
+        for key in ('num_envs', 'target_step', 'batch_size', 'random_seed', 'if_use_rnn'):
+            if previous_config['algorithm'][key] != getattr(config, key):
+                raise ValueError(f'Resume configuration mismatch: {key}')
+        if previous_config['environment'] != args.env.args.get_dict():
+            raise ValueError('Resume environment mismatch')
+        progress = json.loads((directory / 'progress.json').read_text())
+        args.initial_steps = progress['total_steps']
+        args.agent.iteration = progress['iteration']
+        args.agent.r_max = progress.get('best_reward', -float('inf'))
+    directory.mkdir(parents=True, exist_ok=True)
+    args.local_logger = LocalTrainingLog(directory)
+    session_start = args.initial_steps
+    def on_iteration(total_steps, agent, elapsed):
+        agent.save_load_model(str(directory), if_save=True)
+        torch.save(agent.act_optimizer.state_dict(), directory / 'actor_optimizer.pth')
+        if not agent.if_share_network:
+            torch.save(agent.cri_optimizer.state_dict(), directory / 'critic_optimizer.pth')
+        write_json(directory / 'progress.json', {
+            'total_steps': int(total_steps), 'elapsed_seconds': elapsed,
+            'session_steps': int(total_steps - session_start),
+            'steps_per_second': (total_steps - session_start) / max(elapsed, 1e-6),
+            'updated_at': time.time(), 'iteration': agent.iteration, 'best_reward': agent.r_max,
+            'optimizer_steps': max(int(v['step']) for v in agent.act_optimizer.state.values()),
+        })
+    args.on_iteration = on_iteration
     try:
-        write_json(directory / 'config.json', {**metadata(), 'algorithm': vars(config), 'environment': args.env.args.get_dict()})
+        config_path = directory / ('resume-config.json' if options.resume else 'config.json')
+        write_json(config_path, {**metadata(), 'algorithm': vars(config), 'environment': args.env.args.get_dict(),
+                                 'time_budget_seconds': args.time_limit_seconds,
+                                 'resume_note': 'Model/optimizer continuation; simulator trajectories and RNG are restarted' if options.resume else None})
         result = train_and_evaluate(args)
         result['finite_parameters'] = all(bool(torch.isfinite(p).all()) for p in args.agent.act.parameters())
         result['actor_checkpoint_exists'] = (directory / 'actor.pth').is_file()
@@ -233,6 +284,10 @@ def main():
     evaluation.add_argument('--watch', action='store_true', help='Open the native simulator window at real-time speed')
     evaluation.add_argument('--record-dir', type=Path, help='Save the native simulator screenshot and GIF (one episode only)')
     training = modes.add_parser('train')
+    training.add_argument('--preset', choices=['smoke', 'original'], default='smoke')
+    training.add_argument('--max-minutes', type=float)
+    training.add_argument('--eval-gap', type=float, default=0)
+    training.add_argument('--resume', action='store_true')
     training.add_argument('--opponent', choices=tuple(OPPONENTS), default='mixed')
     training.add_argument('--steps', type=int, default=4096)
     training.add_argument('--target-step', type=int, default=2048)
@@ -253,6 +308,17 @@ def main():
             parser.error('--record-dir requires --episodes 1')
         evaluate(options)
     else:
+        if options.max_minutes is not None and options.max_minutes <= 0:
+            parser.error('--max-minutes must be positive')
+        if options.preset == 'original':
+            options.steps = 100000000
+            options.target_step = 65536
+            options.batch_size = 8192
+            options.num_envs = 10
+            options.eval_envs = 10
+            options.eval_episodes = 20
+            options.eval_gap = 180
+            options.threads = 8
         train(options)
 
 

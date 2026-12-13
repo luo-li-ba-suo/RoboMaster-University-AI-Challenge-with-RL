@@ -2,11 +2,13 @@ import contextlib
 import io
 import types
 import unittest
+import tempfile
+from pathlib import Path
 
 import numpy as np
 import torch
 
-from elegantrl_dq.agents.AgentPPO import MultiEnvDiscretePPO
+from elegantrl_dq.agents.AgentPPO import MultiEnvDiscretePPO, recurrent_minibatches
 from elegantrl_dq.envs.env import VecEnvironments
 
 
@@ -36,6 +38,31 @@ class ThreeStepEpisodes:
 
 
 class ReproductionTests(unittest.TestCase):
+    def test_saving_does_not_restore_stale_critic_optimizer(self):
+        agent = MultiEnvDiscretePPO()
+        agent.if_share_network = False
+        agent.act = torch.nn.Linear(2, 2)
+        agent.cri = torch.nn.Linear(2, 1)
+        agent.act_optimizer = torch.optim.Adam(agent.act.parameters())
+        agent.cri_optimizer = torch.optim.Adam(agent.cri.parameters())
+        with tempfile.TemporaryDirectory() as folder:
+            for step in range(2):
+                agent.cri_optimizer.zero_grad()
+                agent.cri(torch.ones(1, 2)).sum().backward()
+                agent.cri_optimizer.step()
+                if step == 0:
+                    torch.save(agent.cri_optimizer.state_dict(), Path(folder) / 'critic_optimizer.pth')
+            agent.save_load_model(folder, if_save=True)
+            self.assertTrue(all(int(state['step']) == 2 for state in agent.cri_optimizer.state.values()))
+
+    def test_recurrent_minibatches_cover_each_sequence_without_overlap(self):
+        indices = np.random.default_rng(7).permutation(8192)
+        batches = list(recurrent_minibatches(indices, 8192, 8))
+        self.assertEqual(len(batches), 8)
+        np.testing.assert_array_equal(np.concatenate(batches), indices)
+        with self.assertRaises(ValueError):
+            list(recurrent_minibatches(indices, 255, 8))
+
     def test_lstm_memory_survives_steps_and_resets_between_episodes(self):
         agent = MultiEnvDiscretePPO()
         agent.device = torch.device('cpu')

@@ -228,6 +228,8 @@ def train_and_evaluate(args):
             wandb_run = None
     else:
         wandb_run = None
+    if wandb_run is None:
+        wandb_run = getattr(args, 'local_logger', None)
     '''training arguments'''
     net_dim = args.config.net_dim
     if_use_cnn = args.config.if_use_cnn
@@ -279,7 +281,7 @@ def train_and_evaluate(args):
     save_interval = args.config.save_interval
     stochastic_policy_or_deterministic = args.config.stochastic_policy_or_deterministic
 
-    del args  # In order to show these hyper-parameters clearly, I put them above.
+    # Keep args for local progress callbacks and the wall-time budget.
 
     '''init: environment'''
     # env.render()
@@ -345,7 +347,10 @@ def train_and_evaluate(args):
     agent.save_load_model(cwd=cwd, if_save=False)  # 读取上一次训练模型
     if if_build_enemy_act:
         agent.load_enemy_model(cwd=enemy_cwd)
-    total_step = 0
+    total_step = getattr(args, 'initial_steps', 0)
+    initial_step = total_step
+    time_limit_seconds = getattr(args, 'time_limit_seconds', None)
+    stop_reason = 'step_limit'
     '''testing'''
     if not if_train:
         while True:
@@ -379,10 +384,20 @@ def train_and_evaluate(args):
                 agent.evaluate(env_eval, steps=total_step, log_tuple=logging_tuple, logger=wandb_run)
             else:
                 async_evaluator.update(total_step, logging_tuple)
-            if_train = not (total_step >= break_step or os.path.exists(f'{cwd}/stop'))
+            timed_out = time_limit_seconds is not None and time.time() - start_training >= time_limit_seconds
+            stopped = os.path.exists(f'{cwd}/stop')
+            stop_reason = 'time_limit' if timed_out else ('stop_file' if stopped else 'step_limit')
+            if_train = not (total_step >= break_step or stopped or timed_out)
+        if hasattr(args, 'on_iteration'):
+            args.on_iteration(total_step, agent, time.time() - start_training)
+
         if if_print_time:
             print(f'| EvaluateUsedTime: {time.time() - start_evaluate:.0f}s')
             print(process_info())
+    agent.save_load_model(cwd=cwd, if_save=True)
+    torch.save(agent.act_optimizer.state_dict(), os.path.join(cwd, 'actor_optimizer.pth'))
+    if not agent.if_share_network:
+        torch.save(agent.cri_optimizer.state_dict(), os.path.join(cwd, 'critic_optimizer.pth'))
     print(f'| **** Training Finished **** | UsedTime: {time.time() - start_training:.0f}s | SavedDir: {cwd}')
     env.stop()
     if env_eval is not None and env_eval is not env:
@@ -390,4 +405,5 @@ def train_and_evaluate(args):
     if wandb_run:
         wandb_run.finish()
     return {'total_steps': int(total_step), 'elapsed_seconds': time.time() - start_training,
-            'model_directory': cwd, 'device': str(agent.device)}
+            'model_directory': cwd, 'device': str(agent.device),
+            'session_steps': int(total_step - initial_step), 'stop_reason': stop_reason}
