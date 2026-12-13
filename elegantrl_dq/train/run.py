@@ -163,6 +163,8 @@ class Arguments:
         if 'src.agents.rl_trainer' in self.config.env_config['blue_agents_path']:
             agent_num += self.config.env_config['robot_b_num']
         assert self.config.target_step > agent_num*least_target_step, "too small target_step, some bug will happen"
+        import random
+        random.seed(self.config.random_seed)
         np.random.seed(self.config.random_seed)
         torch.manual_seed(self.config.random_seed)
         torch.set_num_threads(self.config.num_threads)
@@ -374,7 +376,7 @@ def train_and_evaluate(args):
         logging_tuple += logging_list
         with torch.no_grad():
             if not new_processing_for_evaluation:
-                agent.evaluate(env_eval, gamma, steps=total_step, log_tuple=logging_tuple, logger=wandb_run)
+                agent.evaluate(env_eval, steps=total_step, log_tuple=logging_tuple, logger=wandb_run)
             else:
                 async_evaluator.update(total_step, logging_tuple)
             if_train = not (total_step >= break_step or os.path.exists(f'{cwd}/stop'))
@@ -383,6 +385,9 @@ def train_and_evaluate(args):
             print(process_info())
     print(f'| **** Training Finished **** | UsedTime: {time.time() - start_training:.0f}s | SavedDir: {cwd}')
     env.stop()
+    if env_eval is not None and env_eval is not env:
+        env_eval.stop()
     if wandb_run:
         wandb_run.finish()
-    exit()
+    return {'total_steps': int(total_step), 'elapsed_seconds': time.time() - start_training,
+            'model_directory': cwd, 'device': str(agent.device)}

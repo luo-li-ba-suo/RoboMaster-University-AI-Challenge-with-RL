@@ -53,3 +53,10 @@ https://m.bilibili.com/video/BV1Xe411N7rC
   - 若配置为render=False，则调用env.render等函数无法开启渲染等功能
 - 为了使得渲染画面更流畅，并能够自由指定渲染帧率，RMUA_Env_for_RL中的env.render函数只是用来开启渲染。开启渲染后，各个模块中的render_inited属性将被激活，从而进行对应的UI显示操作
 - RMUA_Env_for_RL中的display_character函数可以指定一串字符串进行显示，多种模式开发中
+
+
+## WSL2 / RTX 5080 复现
+
+固定依赖、评估结果、LSTM 评估修复与运行命令见 [复现记录](REPRODUCTION.md)。
+
+升级对手、同种子对照与实时观战见 [对手升级说明](OPPONENT_UPGRADE.md)。

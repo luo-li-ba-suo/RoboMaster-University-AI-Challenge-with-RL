@@ -5,12 +5,17 @@ from elegantrl_dq.agents.AgentPPO import *
 from elegantrl_dq.train.run import *
 
 
-def demo_discrete_action():
+def build_args(num_envs=10, eval_num_envs=None, seed=1, opponent_paths=None):
+    from robomaster2D.envs.options import Parameters
+    env_args = Parameters()
+    if opponent_paths is not None:
+        env_args.blue_agents_path = list(opponent_paths)
+        env_args.eval_blue_agents_path = list(opponent_paths)
     args = Arguments(if_on_policy=True)  # hyper-parameters of on-policy is different from off-policy
     env_name = 'Robomaster-v0'
     args.config.if_multi_processing = True
     args.config.new_processing_for_evaluation = False
-    args.config.num_envs = 10
+    args.config.num_envs = num_envs
     args.config.if_wandb = False
 
     args.config.reward_scale = 2 ** -1
@@ -28,7 +33,7 @@ def demo_discrete_action():
     args.config.if_allow_break = False
     args.config.break_step = 100000000
 
-    args.config.random_seed = 1
+    args.config.random_seed = seed
 
     args.config.eval_times = 20
 
@@ -55,13 +60,16 @@ def demo_discrete_action():
     # args.config.cwd = '2022-12-12_16-11-15'
     # args.config.enemy_cwd = 'vsAStar'
     args.agent = MultiEnvDiscretePPO()
-    args.env = VecEnvironments(env_name, args.config.num_envs,
+    args.env = VecEnvironments(env_name, args.config.num_envs, seed_offset=seed, env_args=env_args,
                                pseudo_step=1 if args.config.use_action_prediction else 0)
     args.config.eval_gap = 60 * 3
-    args.env_eval = VecEnvironments(env_name, args.config.num_envs, seed_offset=100)
+    args.env_eval = VecEnvironments(env_name, eval_num_envs or num_envs, seed_offset=seed + 100, env_args=env_args)
     args.agent.cri_target = False
-    '''train and evaluate'''
-    train_and_evaluate(args)
+    return args
+
+
+def demo_discrete_action():
+    train_and_evaluate(build_args())
 
 
 if __name__ == '__main__':
