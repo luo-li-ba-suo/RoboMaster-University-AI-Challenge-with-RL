@@ -520,7 +520,9 @@ class Simulator(object):
 
     def render(self):
         # 检测交互事件
-        self.module_UI.update_events()
+        if self.module_UI.update_events():
+            self.render_inited = False
+            return
         # 刷新画面
         if not self.render_frame % self.state.render_per_frame:
             self.module_UI.update_display()

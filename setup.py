@@ -7,12 +7,12 @@ setup(
     author_email="luo_li_ba_suo@163.com",
     url="https://github.com/luo-li-ba-suo/Robomaster/",
     license="Apache 2.0",
-    packages=['elegantrl_dq'],
+    packages=find_packages(include=['elegantrl_dq', 'elegantrl_dq.*']),
     install_requires=[
-        'gym',
+        'gym>=0.19,<0.24',
         'matplotlib',
-        'numpy',
-        'torch>=1.8.1'],
+        'numpy>=1.23,<2',
+        'torch>=2.7.1'],
     description="Lightweight, Efficient and Stable DRL Implementation Using PyTorch",
     classifiers=[
         # Trove classifiers
@@ -20,12 +20,12 @@ setup(
         "License :: OSI Approved :: Apache Software License",
         "Programming Language :: Python",
         "Programming Language :: Python :: 3",
-        "Programming Language :: Python :: 3.6",
-        "Programming Language :: Python :: 3.7",
-        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+        "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: Implementation :: CPython",
         "Programming Language :: Python :: Implementation :: PyPy",
     ],
     keywords="Deep Reinforcment Learning",
-    python_requires=">=3.6",
+    python_requires=">=3.10",
 )

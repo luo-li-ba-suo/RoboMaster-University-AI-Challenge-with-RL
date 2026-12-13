@@ -8,8 +8,8 @@ gym.logger.set_level(40)
 
 
 class PreprocessEnv(gym.Wrapper):  # environment wrapper
-    def __init__(self, env, if_print=True):
-        self.env = gym.make(env) if isinstance(env, str) else env
+    def __init__(self, env, if_print=True, env_args=None):
+        self.env = (gym.make(env, args=deepcopy(env_args)) if env_args is not None else gym.make(env)) if isinstance(env, str) else env
         super(PreprocessEnv, self).__init__(self.env)
         self.if_multi_processing = False
         (self.env_name, self.state_dim, self.action_dim, self.action_max, self.max_step,
@@ -20,7 +20,7 @@ class PreprocessEnv(gym.Wrapper):  # environment wrapper
         self.step = self.step_type
 
     def reset_type(self, evaluation=False):
-        states, info = self.env.reset(evaluation)
+        states, info = self.env.reset(evaluation=evaluation)
         self.reward_dict = self.env.rewards
         return [np.array(state, dtype=object) for state in states], info
 
@@ -35,12 +35,12 @@ class PreprocessEnv(gym.Wrapper):  # environment wrapper
 
 
 class VecEnvironments:
-    def __init__(self, env_name, env_num, pseudo_step=0, seed_offset=0):
+    def __init__(self, env_name, env_num, pseudo_step=0, seed_offset=0, env_args=None):
         self.env_num = env_num
         self.seed_offset = seed_offset
         print(f"\n{env_num} envs launched \n")
         self.if_multi_processing = True
-        self.envs = [PreprocessEnv(env_name, if_print=True if env_id == 0 else False) for env_id in range(env_num)]
+        self.envs = [PreprocessEnv(env_name, if_print=env_id == 0, env_args=env_args) for env_id in range(env_num)]
         self.state_dim = self.envs[0].state_dim
         self.observation_matrix_shape = self.envs[0].observation_matrix_shape
         self.action_dim = self.envs[0].action_dim
@@ -53,11 +53,14 @@ class VecEnvironments:
         self.reset_count = [0 for _ in range(env_num)]
         self.pseudo_step = pseudo_step  # 代表在伪终止状态后还需要进行的伪步数
 
+        self.processes = []
+        self.closed = False
         if env_num > 1:
             self.agent_conns, self.env_conns = zip(*[mp.Pipe() for _ in range(env_num)])
             for index in range(env_num):
                 process = mp.Process(target=self.run, args=(index,))
                 process.start()
+                self.processes.append(process)
                 self.env_conns[index].close()
 
         '''frame stack'''
@@ -89,7 +92,9 @@ class VecEnvironments:
             self.states_stack = deepcopy(self.init_state_stack)
 
     def run(self, index):
+        import random
         np.random.seed(index + self.seed_offset)
+        random.seed(index + self.seed_offset)
         self.agent_conns[index].close()
         while True:
             request, action = self.env_conns[index].recv()
@@ -261,8 +266,23 @@ class VecEnvironments:
         return one_hot
 
     def stop(self):
+        if self.closed:
+            return
+        self.closed = True
         if self.env_num > 1:
-            [agent_conn.send(("stop", None)) for agent_conn in self.agent_conns]
+            for connection in self.agent_conns:
+                try:
+                    connection.send(("stop", None))
+                except (BrokenPipeError, EOFError, OSError):
+                    pass
+                connection.close()
+            for process in self.processes:
+                process.join(timeout=5)
+                if process.is_alive():
+                    process.terminate()
+                    process.join(timeout=5)
+        else:
+            self.envs[0].close()
         del self.envs
 
 

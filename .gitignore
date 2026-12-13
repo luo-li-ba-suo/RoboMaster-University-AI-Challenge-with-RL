@@ -1,3 +1,9 @@
 .idea
 /results/
 /robomaster2D/RMUA_simulator_gym.egg-info/
+
+.venv/
+__pycache__/
+*.egg-info/
+reproduction_runs/
+.pytest_cache/
