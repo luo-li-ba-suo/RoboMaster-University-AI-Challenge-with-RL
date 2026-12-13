@@ -243,13 +243,18 @@ def train(options):
         torch.save(agent.act_optimizer.state_dict(), directory / 'actor_optimizer.pth')
         if not agent.if_share_network:
             torch.save(agent.cri_optimizer.state_dict(), directory / 'critic_optimizer.pth')
-        write_json(directory / 'progress.json', {
+        progress = {
             'total_steps': int(total_steps), 'elapsed_seconds': elapsed,
             'session_steps': int(total_steps - session_start),
             'steps_per_second': (total_steps - session_start) / max(elapsed, 1e-6),
             'updated_at': time.time(), 'iteration': agent.iteration, 'best_reward': agent.r_max,
             'optimizer_steps': max(int(v['step']) for v in agent.act_optimizer.state.values()),
-        })
+        }
+        write_json(directory / 'progress.json', progress)
+        checkpoint_files = ('actor.pth', 'critic.pth', 'actor_optimizer.pth', 'critic_optimizer.pth', 'actor_best.pth')
+        checksums = {name: hashlib.sha256((directory / name).read_bytes()).hexdigest()
+                     for name in checkpoint_files if (directory / name).is_file()}
+        write_json(directory / 'checkpoint-manifest.json', {'progress': progress, 'files': checksums})
     args.on_iteration = on_iteration
     try:
         config_path = directory / ('resume-config.json' if options.resume else 'config.json')
