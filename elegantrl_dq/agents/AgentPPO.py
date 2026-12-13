@@ -1015,9 +1015,9 @@ class MultiEnvDiscretePPO(AgentPPO):
                         episode_return[env_id][n] += self.gamma ** episode_step[env_id][n] * np.mean(rewards[env_id][i])
                         episode_step[env_id][n] += 1
 
-                        if self.if_use_rnn:
-                            rnn_state_trainers[env_id][n] = self.init_rnn_hidden_states()
                         if n in info_dict[env_id]['robots_being_killed_'] or done[env_id]:
+                            if self.if_use_rnn:
+                                rnn_state_trainers[env_id][n] = self.init_rnn_hidden_states()
                             for key in info_dict[env_id]['reward_record_'][n]:
                                 if key[-1] != '_':
                                     if 'reward_' + key not in infos_dict:
