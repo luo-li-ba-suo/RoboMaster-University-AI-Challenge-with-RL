@@ -4,7 +4,7 @@
 
 ## 实测对照
 
-同一份 actor_best 权重、相同种子 1–100、确定性策略、完整比赛（180 秒上限，可团灭提前结束）。以下胜负均从旧模型所在红方视角统计。
+同一份 actor_best 权重、相同种子序列 1–100、确定性策略、完整比赛（180 秒上限，可团灭提前结束）。旧引擎存在跨局控制器状态残留，单个种子并不完全定义初始状态；这些数字是保留原引擎行为的连续评估结果，详见[失败复盘](elite-failure-analysis.md)。以下胜负均从旧模型所在红方视角统计。
 
 | 蓝方对手 | 红方胜 / 负 / 平 | 旧模型胜率 |
 | --- | --- | --- |
@@ -12,6 +12,8 @@
 | 新 elite | 73 / 25 / 2 | 73% |
 
 新策略先用另一个开发种子区间 1001–1010 检查，再冻结策略并运行上面的 100 局验收；没有根据验收局逐个修改策略。该结果说明新对手对当前旧模型更难，不代表它在所有策略或所有地图上都更强。原基线已经保存，本次没有重复改造原对手。
+
+详细决策流程、评分公式与参数见 [Elite 决策流程](elite-opponent.md)，失败原因与后续改进见[失败复盘](elite-failure-analysis.md)。
 
 ## 行为变化
 
@@ -23,7 +25,7 @@
 
 ## 观战
 
-已通过 WSLg 启动原生实时窗口。红方是旧模型，蓝方是 elite；右侧 pause 按钮可暂停，关闭窗口结束观战。当前启动的连续演示最多运行 100 局。
+支持通过 WSLg 启动原生实时窗口。红方是旧模型，蓝方是 elite；右侧 pause 按钮可暂停，关闭窗口结束观战。下面的观战命令最多连续运行 100 局。
 
 聊天中的 `elite-match.gif` 是种子 1001 的完整比赛回放，红方获胜；它用于观看，不用于替代上表的 100 局统计。
 
@@ -55,4 +57,4 @@ python scripts/reproduce.py evaluate --opponent elite --episode-steps 0 --episod
 
 已完成一次对 elite 的 GPU PPO+LSTM 训练验证：2049 个 transition、32 次 Actor 更新、约 32.7 秒；模型已保存且参数有限。四项回归测试通过；另已验证实时窗口关闭能正常退出。此次未进行长期训练，也没有更新旧模型用于正式对照。
 
-完整逐局记录在 `pretrained-elite-full-100.json`，代码位于本地 `feat/elite-opponent-and-evaluation` 分支。累计补丁 `elite-upgrade.patch` 包含此前复现改动及本次升级，可应用于原始源提交。
+完整逐局记录见[原对手](results/pretrained-handcrafted-full-100.json)与[Elite](results/pretrained-elite-full-100.json)，训练摘要见 [Elite 短训练](results/elite-training-summary.json)。

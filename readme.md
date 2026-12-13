@@ -57,6 +57,8 @@ https://m.bilibili.com/video/BV1Xe411N7rC
 
 ## WSL2 / RTX 5080 复现
 
-固定依赖、评估结果、LSTM 评估修复与运行命令见 [复现记录](REPRODUCTION.md)。
+固定依赖、评估结果、LSTM 评估修复与运行命令见 [复现记录](docs/reproduction.md)。
 
-升级对手、同种子对照与实时观战见 [对手升级说明](OPPONENT_UPGRADE.md)。
+升级对手、同种子对照与实时观战见 [对手升级说明](docs/opponents.md)。
+
+完整文档见 [docs 索引](docs/README.md)，包含 [Elite 决策流程](docs/elite-opponent.md)和[失败复盘](docs/elite-failure-analysis.md)。

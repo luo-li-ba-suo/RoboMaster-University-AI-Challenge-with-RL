@@ -1,0 +1,10 @@
+{
+  "total_steps": 4098,
+  "elapsed_seconds": 56.65160274505615,
+  "model_directory": "/home/qideng/projects/RoboMaster-University-AI-Challenge-with-RL/reproduction_runs/train-smoke-lstm",
+  "device": "cuda",
+  "finite_parameters": true,
+  "actor_checkpoint_exists": true,
+  "network_has_lstm": true,
+  "optimizer_steps": 64
+}

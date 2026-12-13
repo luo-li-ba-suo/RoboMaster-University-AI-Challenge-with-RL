@@ -1,0 +1,21 @@
+# 项目文档
+
+| 文档 | 内容 |
+| --- | --- |
+| [环境与结果复现](reproduction.md) | WSL2 / RTX 5080 安装依赖、比赛长度、历史模型、LSTM 修复与 GPU 训练验证 |
+| [对手升级与观战](opponents.md) | 对手选择、训练入口、原生实时观战和 100 局对照 |
+| [Elite 决策流程](elite-opponent.md) | 决策树、集火评分、A*、局部运动预测与参数 |
+| [Elite 失败复盘](elite-failure-analysis.md) | 原评估失败分类、逐步重放证据、跨局状态限制与改进优先级 |
+
+运行命令均从仓库根目录执行。评估、训练和观战入口为 [scripts/reproduce.py](../scripts/reproduce.py)。
+
+## 结果数据
+
+`results/` 保存小体积的逐局 JSON、训练摘要、环境版本及回归证据。动画、模型副本和完整逐步轨迹由命令生成，不纳入文档目录。
+
+- [原对手，默认 128 步](results/pretrained-handcrafted-128.json)
+- [原对手，完整比赛](results/pretrained-handcrafted-full-100.json)
+- [Elite，完整比赛](results/pretrained-elite-full-100.json)
+- [Elite 连续复盘摘要](results/elite-analysis.json)
+
+原评估保留了旧引擎的跨局控制器状态。种子控制了随机数，但不能据此把各局视为完全独立初始化；单独重放某个后续种子可能不一致。详见失败复盘中的评估限制。

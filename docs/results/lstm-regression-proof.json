@@ -1,0 +1,14 @@
+{
+  "original": {
+    "passes": false,
+    "failures": 1,
+    "errors": 0,
+    "details": "F\n======================================================================\nFAIL: test_lstm_memory_survives_steps_and_resets_between_episodes (test_reproduction.ReproductionTests.test_lstm_memory_survives_steps_and_resets_between_episodes)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/qideng/projects/RoboMaster-University-AI-Challenge-with-RL/tests/test_reproduction.py\", line 60, in test_lstm_memory_survives_steps_and_resets_between_episodes\n    self.assertEqual(seen, [0.0, 1.0, 2.0, 0.0, 1.0, 2.0])\nAssertionError: Lists differ: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] != [0.0, 1.0, 2.0, 0.0, 1.0, 2.0]\n\nFirst differing element 1:\n0.0\n1.0\n\n- [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]\n+ [0.0, 1.0, 2.0, 0.0, 1.0, 2.0]\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+  },
+  "fixed": {
+    "passes": true,
+    "failures": 0,
+    "errors": 0,
+    "details": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+  }
+}

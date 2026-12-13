@@ -4,14 +4,14 @@
 
 ## 实测结果
 
-使用仓库自带的 `actor_best.pth`，对手固定为进攻型 `handcrafted_enemy`（行为树/A*），策略采用确定性 argmax，双方各 2 台机器人。每局独立设置 Python、NumPy、Torch 种子，种子均为 1–100。
+使用仓库自带的 `actor_best.pth`，对手固定为进攻型 `handcrafted_enemy`（行为树/A*），策略采用确定性 argmax，双方各 2 台机器人。每局设置 Python、NumPy、Torch 种子，种子均为 1–100。该历史评估保留了旧引擎的跨局控制器状态，各局并非完全独立初始化；详见[失败复盘](elite-failure-analysis.md)。
 
 | 评估协议 | 胜 / 负 / 平 | 胜率 | 95% Wilson 区间 |
 | --- | --- | --- | --- |
 | 仓库默认：最多 128 步，约 6.4 秒，提前按伤害结算 | 85 / 15 / 0 | 85% | 76.7%–90.7% |
 | 完整比赛：关闭 128 步截断，保留 180 秒上限和团灭终止 | 97 / 3 / 0 | 97% | 91.5%–99.0% |
 
-两组使用完全相同的权重和种子，只修改 `episode_step`，奖励、物理、伤害和地图规则保持原样。完整比赛可在团灭时提前结束，不代表每局都运行到 180 秒。逐局记录保存在对应 JSON 中。
+两组使用完全相同的权重和种子序列，显式配置只修改 `episode_step`，奖励、物理、伤害和地图规则保持原样。完整比赛可在团灭时提前结束，不代表每局都运行到 180 秒。逐局记录见 [128步](results/pretrained-handcrafted-128.json)及[完整比赛](results/pretrained-handcrafted-full-100.json)。
 
 [原 README](https://github.com/luo-li-ba-suo/RoboMaster-University-AI-Challenge-with-RL) 写明胜率可达 92%，但没有完整的种子、比赛长度、版本与权重对应记录。本次完整比赛实测 97%，不能将它写成“精确复现了当年的 92%”；本次证明了历史策略能在当前环境中运行并取得较高胜率，也确认比赛长度明显影响结果。
 
@@ -22,7 +22,7 @@
 - 权重 SHA-256：`005d872ac90147b794429258258849f73f03b3160fa3f7f3a2324135b4b32ebb`。
 - 与 actor_best 内容相同的带步数文件：`无字节完全相同的步数文件，无法仅凭文件名确定训练步数`。
 - Ubuntu 24.04 / WSL2；Python 3.12.3；PyTorch 2.7.1+cu128 / CUDA runtime 12.8；RTX 5080。
-- NumPy 1.26.4、Gym 0.23.1、Matplotlib 3.9.4、pygame 2.6.1。完整依赖版本见 `environment-freeze.txt`。
+- NumPy 1.26.4、Gym 0.23.1、Matplotlib 3.9.4、pygame 2.6.1。完整依赖版本见[环境版本](results/environment-freeze.txt)。
 - 使用 [PyTorch 官方 CUDA 12.8 安装包](https://pytorch.org/get-started/previous-versions/)，未在 Ubuntu 安装 NVIDIA 显卡驱动。
 
 仓库内 81 份 Actor 权重均为前馈网络＋一维卷积，不含 LSTM 参数；状态向量维度 74，雷达输入 6×30，动作维度为 `[3, 3, 3, 2, 2]`。当前 demo 的 LSTM 开关与入库权重结构不同，评估脚本会按权重自动选择结构，不会以随机初始化的 LSTM 参数凑出“兼容加载”。
@@ -38,7 +38,7 @@ if self.if_use_rnn:
 
 已移入机器人死亡或本局结束的判断中。训练采样路径原本保留记忆，这个问题位于评估路径。因此不能直接断言“当年的 LSTM 没有学到东西”。
 
-回归测试让两局各运行三步：期望传入的记忆为 `[0, 1, 2, 0, 1, 2]`。直接使用原始提交的 evaluate 方法会失败，修复后通过，详见 `lstm-regression-proof.json`。没有当年的 LSTM 权重，所以本次不提供虚构的修复前后性能提升数字。
+回归测试让两局各运行三步：期望传入的记忆为 `[0, 1, 2, 0, 1, 2]`。直接使用原始提交的 evaluate 方法会失败，修复后通过，详见[回归证据](results/lstm-regression-proof.json)。没有当年的 LSTM 权重，所以本次不提供虚构的修复前后性能提升数字。
 
 ## GPU 训练验证
 
