@@ -257,71 +257,15 @@ class Map(object):
             x_right = int(np.round(max(points[:, 0])))
             y_left = int(np.round(min(points[:, 1])))
             y_right = int(np.round(max(points[:, 1])))
-            if points[0, 0] == points[1, 0] or points[0, 1] == points[1, 1]:  # 如果与坐标轴平行
-                for x in range(x_left, x_right + 1):
-                    for y in range(y_left, y_right + 1):
-                        obs.add((x, y))
-            else:
-                mode0 = False
-                if mode0:
-                    obs_unit_last = None
-                    for x in range(points[0, 0], points[1, 0] + 1) if points[0, 0] < points[1, 0] \
-                            else range(points[1, 0], points[0, 0] + 1):
-                        obs_unit = (x, self.calculate_coo_according_to_two_coo(points[0, 0], points[1, 0],
-                                                                                points[0, 1], points[1, 1], x))
-                        if obs_unit_last is not None:
-                            if abs(obs_unit[1] - obs_unit_last[1]) > 1:
-                                for y in range(obs_unit[1], obs_unit_last[1], 1 if obs_unit[1] < obs_unit_last[1] else -1):
-                                    obs.add((obs_unit[0], y))
-                        obs_unit_last = obs_unit
-                        obs.add(obs_unit)
-                    obs_unit_last = None
-                    for x in range(points[0, 0], points[2, 0] + 1) if points[0, 0] < points[2, 0] else \
-                                range(points[2, 0], points[0, 0] + 1):
-                        obs_unit = (x, self.calculate_coo_according_to_two_coo(points[0, 0], points[2, 0],
-                                                                        points[0, 1], points[2, 1], x))
-                        if obs_unit_last is not None:
-                            if abs(obs_unit[1] - obs_unit_last[1]) > 1:
-                                for y in range(obs_unit[1], obs_unit_last[1], 1 if obs_unit[1] < obs_unit_last[1] else -1):
-                                    obs.add((obs_unit[0], y))
-                        obs_unit_last = obs_unit
-                        obs.add(obs_unit)
-                    obs_unit_last = None
-                    for x in range(points[2, 0], points[3, 0] + 1) if points[2, 0] < points[3, 0] \
-                            else range(points[3, 0], points[2, 0] + 1):
-                        obs_unit = (x, self.calculate_coo_according_to_two_coo(points[2, 0], points[3, 0],
-                                                                        points[2, 1], points[3, 1], x))
-                        if obs_unit_last is not None:
-                            if abs(obs_unit[1] - obs_unit_last[1]) > 1:
-                                for y in range(obs_unit[1], obs_unit_last[1], 1 if obs_unit[1] < obs_unit_last[1] else -1):
-                                    obs.add((obs_unit[0], y))
-                        obs_unit_last = obs_unit
-                        obs.add(obs_unit)
-                    obs_unit_last = None
-                    for x in range(points[1, 0], points[3, 0]+1) if points[1, 0] < points[3, 0] \
-                            else range(points[3, 0], points[1, 0]+1):
-                        obs_unit = (x, self.calculate_coo_according_to_two_coo(points[1, 0], points[3, 0],
-                                                                        points[1, 1], points[3, 1], x))
-                        if obs_unit_last is not None:
-                            if abs(obs_unit[1] - obs_unit_last[1]) > 1:
-                                for y in range(obs_unit[1], obs_unit_last[1], 1 if obs_unit[1] < obs_unit_last[1] else -1):
-                                    obs.add((obs_unit[0], y))
-                        obs_unit_last = obs_unit
-                        obs.add(obs_unit)
-                else:
-                    for x in range(x_left, x_right + 1):
-                        for y in range(y_left, y_right + 1):
-                            if (points[0][0] - x) * (points[1][1] - y) - (points[1][0] - x) * (points[0][1] - y) < 0:
-                                continue
-                            elif (points[2][0] - x) * (points[0][1] - y) - (points[0][0] - x) * (points[2][1] - y) < 0:
-                                continue
-                            elif (points[3][0] - x) * (points[2][1] - y) - (points[2][0] - x) * (points[3][1] - y) < 0:
-                                continue
-                            elif (points[1][0] - x) * (points[3][1] - y) - (points[3][0] - x) * (points[1][1] - y) < 0:
-                                continue
-                            obs.add((x,y))
+            xs, ys = np.meshgrid(np.arange(x_left, x_right + 1),
+                                 np.arange(y_left, y_right + 1), indexing='ij')
+            inside = np.ones(xs.shape, dtype=bool)
+            if not (points[0, 0] == points[1, 0] or points[0, 1] == points[1, 1]):
+                for a, b in ((0, 1), (2, 0), (3, 2), (1, 3)):
+                    inside &= ((points[a, 0] - xs) * (points[b, 1] - ys)
+                               - (points[b, 0] - xs) * (points[a, 1] - ys)) >= 0
+            obs.update(zip(xs[inside].tolist(), ys[inside].tolist()))
             self.Astar_obstacle_set_robots.append(obs)
-
     @staticmethod
     def calculate_coo_according_to_two_coo(x1, x2, y1, y2, x3):
         assert x1 != x2, "calculate_coo_according_to_two_coo error"
@@ -375,7 +319,7 @@ class Map(object):
 
     def update_lidar_array(self, robots):
         for robot_id in range(self.robot_num):
-            barriers = copy.deepcopy(self.barrier_points)
+            barriers = list(self.barrier_points)
             for robot in robots:
                 if robot.id != robot_id:
                     outlines_ = robot.outlines[0:4].copy()
@@ -390,32 +334,34 @@ class Map(object):
                                      [[outlines[3][0], outlines[1][0]], [outlines[3][1], outlines[1][1]]],
                                      [[outlines[3][0], outlines[2][0]], [outlines[3][1], outlines[2][1]]]])
             barriers = np.array(barriers)
-            unit_angle = 2*np.pi/self.lidar_num
+            half = self.lidar_num // 2
+            angles = 2 * np.pi / self.lidar_num * np.arange(half)
+            x0, y0 = robots[robot_id].x, robots[robot_id].y
+            rays = np.zeros((half, 2, 2))
+            rays[:, 0, 0] = (x0 + np.cos(angles)) - x0
+            rays[:, 1, 0] = (y0 + np.sin(angles)) - y0
+            matrices = np.dot(barriers, [[0, 1], [0, -1]])[None, ...] + rays[:, None, None, :, :]
+            vectors = np.dot(barriers, [[1], [0]]) - [[x0], [y0]]
+            valid = np.where(np.linalg.det(matrices) != 0)
+            vectors = np.broadcast_to(vectors, matrices.shape[:-1] + (1,))
+            intersections = np.einsum('ijk,ikn->ijn', np.linalg.inv(matrices[valid]), vectors[valid])
+            on_segment = (intersections[:, 1, 0] >= 0) & (intersections[:, 1, 0] <= 1)
+            distances = np.full(matrices.shape[:-2], np.nan)
+            distances[valid] = np.where(on_segment, intersections[:, 0, 0], np.nan)
+            flat = distances.reshape(half, -1)
+            forward = np.where(flat > 0, flat, np.inf)
+            backward = np.where(flat < 0, -flat, np.inf)
+            indices_f = forward.argmin(axis=1)
+            indices_b = backward.argmin(axis=1)
+            ray_ids = np.arange(half)
             lidar_array = np.zeros((6, self.lidar_num), dtype=np.float32)
-            for i in range(self.lidar_num//2):
-                angle = unit_angle * i
-                x0, y0 = robots[robot_id].x, robots[robot_id].y
-                x1, y1 = x0 + np.cos(angle), y0 + np.sin(angle)
-                coefficient_matrixes = np.dot(barriers, [[0, 1], [0, -1]]) + [[x1-x0, 0], [y1-y0, 0]]
-                constant_vectors = np.dot(barriers, [[1], [0]]) - [[x0], [y0]]
-                barriers_may_intersect = np.where(np.linalg.det(coefficient_matrixes) != 0)
-                intersection_results = np.einsum('ijk,ikn->ijn', np.linalg.inv(coefficient_matrixes[barriers_may_intersect]), constant_vectors[barriers_may_intersect])
-                barriers_may_intersect_dir1 = np.where((intersection_results[:,1,0] >= 0) & (intersection_results[:,1,0] <= 1)
-                                                    & (intersection_results[:,0,0] > 0))
-                barriers_may_intersect_dir2 = np.where((intersection_results[:,1,0] >= 0) & (intersection_results[:,1,0] <= 1)
-                                                    & (intersection_results[:,0,0] < 0))
-                intersection_distance_dir1 = np.min(abs(intersection_results[barriers_may_intersect_dir1, 0, 0]))
-                intersection_distance_dir2 = np.min(abs(intersection_results[barriers_may_intersect_dir2, 0, 0]))
-                lidar_array[0, i] = intersection_distance_dir1 / 808
-                lidar_array[0, self.lidar_num//2 + i] = intersection_distance_dir2 / 808
-                intersection_index_dir1 = np.argmin(abs(intersection_results[barriers_may_intersect_dir1, 0, 0]))
-                intersection_index_dir2 = np.argmin(abs(intersection_results[barriers_may_intersect_dir2, 0, 0]))
-                intersection_index_dir1 = barriers_may_intersect[0][barriers_may_intersect_dir1[0][intersection_index_dir1]]
-                intersection_index_dir2 = barriers_may_intersect[0][barriers_may_intersect_dir2[0][intersection_index_dir2]]
-                lidar_array[self.get_obstacle_channel(robots, intersection_index_dir1, robot_id), i] = 1
-                lidar_array[self.get_obstacle_channel(robots, intersection_index_dir2, robot_id), self.lidar_num//2 + i] = 1
+            lidar_array[0, :half] = forward[ray_ids, indices_f] / 808
+            lidar_array[0, half:] = backward[ray_ids, indices_b] / 808
+            edges = barriers.shape[1]
+            for i in range(half):
+                lidar_array[self.get_obstacle_channel(robots, int(indices_f[i] // edges), robot_id), i] = 1
+                lidar_array[self.get_obstacle_channel(robots, int(indices_b[i] // edges), robot_id), half + i] = 1
             robots[robot_id].lidar_array = lidar_array
-
     def get_obstacle_channel(self, robots, index, robot_idx):
         # obstacle: channel
         # high obstacle: 1

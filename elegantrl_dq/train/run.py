@@ -357,17 +357,17 @@ def train_and_evaluate(args):
             agent.evaluate(env_eval, if_save=False)
     '''start training'''
     if_train_actor = False if train_actor_step > 0 else True
-    start_training = time.time()
+    start_training = time.perf_counter()
     while if_train:
         if if_print_time:
-            start_explore = time.time()
+            start_explore = time.perf_counter()
         with torch.no_grad():
             logging_list, step = agent.explore_env(env, target_step, reward_scale, buffer)
         if if_print_time:
-            print(f'| ExploreUsedTime: {time.time() - start_explore:.0f}s')
-            # if time.time() - start_explore > 50:
+            print(f'| ExploreUsedTime: {time.perf_counter() - start_explore:.0f}s')
+            # if time.perf_counter() - start_explore > 50:
             #     break
-            start_update_net = time.time()
+            start_update_net = time.perf_counter()
         # steps = buffer.extend_buffer_from_list(trajectory_list)
         total_step += step
         if total_step > train_actor_step and not if_train_actor:
@@ -375,8 +375,8 @@ def train_and_evaluate(args):
         logging_tuple = agent.update_net(buffer, batch_size, repeat_times, repeat_times_policy, soft_update_tau,
                                          if_train_actor)
         if if_print_time:
-            print(f'| UpdateNetUsedTime: {time.time() - start_update_net:.0f}s')
-            start_evaluate = time.time()
+            print(f'| UpdateNetUsedTime: {time.perf_counter() - start_update_net:.0f}s')
+            start_evaluate = time.perf_counter()
         logging_tuple = list(logging_tuple)
         logging_tuple += logging_list
         with torch.no_grad():
@@ -384,26 +384,26 @@ def train_and_evaluate(args):
                 agent.evaluate(env_eval, steps=total_step, log_tuple=logging_tuple, logger=wandb_run)
             else:
                 async_evaluator.update(total_step, logging_tuple)
-            timed_out = time_limit_seconds is not None and time.time() - start_training >= time_limit_seconds
+            timed_out = time_limit_seconds is not None and time.perf_counter() - start_training >= time_limit_seconds
             stopped = os.path.exists(f'{cwd}/stop')
             stop_reason = 'time_limit' if timed_out else ('stop_file' if stopped else 'step_limit')
             if_train = not (total_step >= break_step or stopped or timed_out)
         if hasattr(args, 'on_iteration'):
-            args.on_iteration(total_step, agent, time.time() - start_training)
+            args.on_iteration(total_step, agent, time.perf_counter() - start_training)
 
         if if_print_time:
-            print(f'| EvaluateUsedTime: {time.time() - start_evaluate:.0f}s')
+            print(f'| EvaluateUsedTime: {time.perf_counter() - start_evaluate:.0f}s')
             print(process_info())
     agent.save_load_model(cwd=cwd, if_save=True)
     torch.save(agent.act_optimizer.state_dict(), os.path.join(cwd, 'actor_optimizer.pth'))
     if not agent.if_share_network:
         torch.save(agent.cri_optimizer.state_dict(), os.path.join(cwd, 'critic_optimizer.pth'))
-    print(f'| **** Training Finished **** | UsedTime: {time.time() - start_training:.0f}s | SavedDir: {cwd}')
+    print(f'| **** Training Finished **** | UsedTime: {time.perf_counter() - start_training:.0f}s | SavedDir: {cwd}')
     env.stop()
     if env_eval is not None and env_eval is not env:
         env_eval.stop()
     if wandb_run:
         wandb_run.finish()
-    return {'total_steps': int(total_step), 'elapsed_seconds': time.time() - start_training,
+    return {'total_steps': int(total_step), 'elapsed_seconds': time.perf_counter() - start_training,
             'model_directory': cwd, 'device': str(agent.device),
             'session_steps': int(total_step - initial_step), 'stop_reason': stop_reason}
