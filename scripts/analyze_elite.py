@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.reproduce import CHECKPOINT, evaluate, write_json
 from robomaster2D.envs.RMUA_Env_for_RL import RMUA_Multi_agent_Env
-from robomaster2D.envs.src.agents.elite_enemy import My_Agent
+from robomaster2D.envs.src.agents.elite_v1_enemy import My_Agent
 
 
 def aggregate(rows):
@@ -109,9 +109,9 @@ def replay_sequence(rows, directory, trace_seeds):
     original_step = RMUA_Multi_agent_Env.step
     original_reset = RMUA_Multi_agent_Env.reset
 
-    def observe_reset(env, evaluation=False):
+    def observe_reset(env, evaluation=False, reset_controller_state=None):
         nonlocal episode_index
-        result = original_reset(env, evaluation=evaluation)
+        result = original_reset(env, evaluation=evaluation, reset_controller_state=reset_controller_state)
         episode_index += 1
         records.clear()
         last_orders.clear()
@@ -177,7 +177,7 @@ def replay_sequence(rows, directory, trace_seeds):
     RMUA_Multi_agent_Env.reset=observe_reset
     try:
         evaluate(SimpleNamespace(checkpoint=CHECKPOINT,device='cuda',threads=1,seed=rows[0]['seed'],
-                                 opponent='elite',episode_steps=0,record_dir=None,watch=False,
+                                 opponent='elite-v1',reset_mode='legacy',episode_steps=0,record_dir=None,watch=False,
                                  rnn_state='persistent',episodes=len(rows),output=directory/'sequence-outcomes.json'))
     finally:
         My_Agent.decode_actions=original_decode
@@ -188,7 +188,7 @@ def replay_sequence(rows, directory, trace_seeds):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--results', type=Path, default=ROOT/'reproduction_runs/pretrained-elite-full-100.json')
+    parser.add_argument('--results', type=Path, default=ROOT/'docs/results/pretrained-elite-full-100.json')
     parser.add_argument('--output-dir',type=Path, default=ROOT/'reproduction_runs/elite-analysis')
     parser.add_argument('--seeds',type=int,nargs='+')
     args=parser.parse_args()

@@ -1,0 +1,168 @@
+{
+  "protocol": "clean reset, full match, swap roles for each seed",
+  "episodes": [
+    {
+      "seed": 3001,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 52
+    },
+    {
+      "seed": 3002,
+      "v2_side": "blue",
+      "v2_win": 0,
+      "v1_win": 1,
+      "draw": 0,
+      "steps": 57
+    },
+    {
+      "seed": 3003,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 83
+    },
+    {
+      "seed": 3004,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 47
+    },
+    {
+      "seed": 3005,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 67
+    },
+    {
+      "seed": 3006,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 81
+    },
+    {
+      "seed": 3007,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 50
+    },
+    {
+      "seed": 3008,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 44
+    },
+    {
+      "seed": 3009,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 30
+    },
+    {
+      "seed": 3010,
+      "v2_side": "blue",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 72
+    },
+    {
+      "seed": 3001,
+      "v2_side": "red",
+      "v2_win": 0,
+      "v1_win": 1,
+      "draw": 0,
+      "steps": 108
+    },
+    {
+      "seed": 3002,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 81
+    },
+    {
+      "seed": 3003,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 40
+    },
+    {
+      "seed": 3004,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 3581
+    },
+    {
+      "seed": 3005,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 57
+    },
+    {
+      "seed": 3006,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 54
+    },
+    {
+      "seed": 3007,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 41
+    },
+    {
+      "seed": 3008,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 192
+    },
+    {
+      "seed": 3009,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 65
+    },
+    {
+      "seed": 3010,
+      "v2_side": "red",
+      "v2_win": 1,
+      "v1_win": 0,
+      "draw": 0,
+      "steps": 64
+    }
+  ],
+  "v2_wins": 18,
+  "v1_wins": 2,
+  "draws": 0
+}

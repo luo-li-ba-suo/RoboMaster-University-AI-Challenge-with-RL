@@ -1,5 +1,9 @@
 # 升级对手与观战
 
+当前 `elite` 为v2，旧版保留为 `elite-v1`。新版同协议验收：旧模型胜率73%→58%，v2对v1直接对战18胜2负，见[v2验收](elite-v2-validation.md)。
+
+下面的97%/73%表格记录最初v1的legacy连续测试。
+
 新增独立的 `elite` 对手，保留原来的 handcrafted、retreat 和 mixed 选择。没有改动血量、伤害、射程、速度、比赛结束规则或历史模型。
 
 ## 实测对照
@@ -9,7 +13,7 @@
 | 蓝方对手 | 红方胜 / 负 / 平 | 旧模型胜率 |
 | --- | --- | --- |
 | 原 handcrafted | 97 / 3 / 0 | 97% |
-| 新 elite | 73 / 25 / 2 | 73% |
+| Elite v1（历史legacy） | 73 / 25 / 2 | 73% |
 
 新策略先用另一个开发种子区间 1001–1010 检查，再冻结策略并运行上面的 100 局验收；没有根据验收局逐个修改策略。该结果说明新对手对当前旧模型更难，不代表它在所有策略或所有地图上都更强。原基线已经保存，本次没有重复改造原对手。
 
@@ -58,3 +62,5 @@ python scripts/reproduce.py evaluate --opponent elite --episode-steps 0 --episod
 已完成一次对 elite 的 GPU PPO+LSTM 训练验证：2049 个 transition、32 次 Actor 更新、约 32.7 秒；模型已保存且参数有限。四项回归测试通过；另已验证实时窗口关闭能正常退出。此次未进行长期训练，也没有更新旧模型用于正式对照。
 
 完整逐局记录见[原对手](results/pretrained-handcrafted-full-100.json)与[Elite](results/pretrained-elite-full-100.json)，训练摘要见 [Elite 短训练](results/elite-training-summary.json)。
+
+新版elite及mixed-elite训练会清理每局控制器状态。评估默认clean；复现旧结果需显式传入legacy。

@@ -69,16 +69,16 @@ cd ~/projects/RoboMaster-University-AI-Challenge-with-RL
 source .venv/bin/activate
 
 # 完整比赛，100 个种子
-python scripts/reproduce.py evaluate --episodes 100 --episode-steps 0 --output reproduction_runs/full.json
+python scripts/reproduce.py evaluate --reset-mode legacy --episodes 100 --episode-steps 0 --output reproduction_runs/full.json
 
 # 仓库默认 128 步协议
-python scripts/reproduce.py evaluate --episodes 100 --episode-steps 128 --output reproduction_runs/128.json
+python scripts/reproduce.py evaluate --reset-mode legacy --episodes 100 --episode-steps 128 --output reproduction_runs/128.json
 
 # 一次新的短程训练；目录名已存在时会拒绝覆盖
 python scripts/reproduce.py train --run-name my-lstm-check
 
 # 原生渲染器生成截图和 GIF
-python scripts/reproduce.py evaluate --episodes 1 --record-dir reproduction_runs/replay --output reproduction_runs/replay.json
+python scripts/reproduce.py evaluate --reset-mode legacy --episodes 1 --record-dir reproduction_runs/replay --output reproduction_runs/replay.json
 
 # 回归测试
 python -m unittest discover -s tests -v

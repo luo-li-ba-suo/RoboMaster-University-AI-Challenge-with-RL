@@ -1,0 +1,16 @@
+{
+  "evaluated_opponent_sources": {
+    "elite_enemy.py": "97f100b8c183293aca921afd2df695fc1872c34d39f67b77eb63ce7633bca6b7"
+  },
+  "release_source_sha256": "b322835ac6c86eee0bb0286f993dc635c773bca4029c21c37d5c4308e7f6e184",
+  "post_evaluation_changes": [
+    "Explicitly set Elite v2 display name; decision methods unchanged.",
+    "Share opt-in controller cleanup with training reset; same clean semantics."
+  ],
+  "source_diff": "--- evaluated-elite-v2\n+++ release-elite-v2\n@@ -10,6 +10,10 @@\n \n \n class My_Agent(EliteV1):\n+    def __init__(self, _id, options):\n+        super().__init__(_id, options)\n+        self.name = 'elite_enemy'\n+\n     def reset(self):\n         super().reset()\n         self.history = {i: deque(maxlen=20) for i in self.robot_ids}\n",
+  "parity_checks": {
+    "seed_2002_clean_reset_helper": true,
+    "seed_2001_rendered_release": true,
+    "legacy_v1_seeds_1_2": true
+  }
+}

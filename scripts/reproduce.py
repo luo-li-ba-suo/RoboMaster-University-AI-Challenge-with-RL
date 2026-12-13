@@ -23,6 +23,7 @@ OPPONENTS = {
     'handcrafted': ['src.agents.handcrafted_enemy'],
     'retreat': ['src.agents.retreat_enemy'],
     'elite': ['src.agents.elite_enemy'],
+    'elite-v1': ['src.agents.elite_v1_enemy'],
     'mixed': ['src.agents.handcrafted_enemy', 'src.agents.retreat_enemy'],
     'mixed-elite': ['src.agents.handcrafted_enemy', 'src.agents.retreat_enemy', 'src.agents.elite_enemy'],
 }
@@ -50,6 +51,13 @@ def metadata():
     }
 
 
+def reset_evaluation_env(env, reset_mode='clean'):
+    """Reset a match, optionally clearing legacy controller state as well."""
+    if reset_mode not in ('clean', 'legacy'):
+        raise ValueError(f'Unknown reset mode: {reset_mode}')
+    return env.reset(evaluation=True, reset_controller_state=(reset_mode == 'clean'))
+
+
 def evaluate(options):
     if options.record_dir:
         os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
@@ -58,6 +66,7 @@ def evaluate(options):
     from robomaster2D.envs.RMUA_Env_for_RL import RMUA_Multi_agent_Env
     from elegantrl_dq.agents.net import MultiAgentActorDiscretePPO
 
+    reset_mode = getattr(options, 'reset_mode', 'legacy')
     device = torch.device(options.device)
     torch.set_num_threads(options.threads)
     seed_all(options.seed)
@@ -83,7 +92,13 @@ def evaluate(options):
     ).to(device)
     actor.load_state_dict(weights, strict=True)
     actor.eval()
+    import inspect
+    opponent_sources = {}
+    for opponent in env.simulator.agents_allocator.eval_blue_team:
+        source_path = Path(inspect.getfile(type(opponent)))
+        opponent_sources[source_path.name] = hashlib.sha256(source_path.read_bytes()).hexdigest()
     result = {
+        'opponent_sources': opponent_sources,
         **metadata(), 'checkpoint': str(checkpoint.relative_to(ROOT)) if checkpoint.is_relative_to(ROOT) else str(checkpoint),
         'checkpoint_sha256': hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         'device': str(device), 'opponent': options.opponent,
@@ -91,7 +106,7 @@ def evaluate(options):
         'episode_time_seconds': parameters.episode_time,
         'policy': 'deterministic argmax', 'network_has_lstm': recurrent,
         'rnn_state': options.rnn_state if recurrent else 'not applicable (feedforward checkpoint)',
-        'seed_start': options.seed, 'episodes': [],
+        'seed_start': options.seed, 'reset_mode': reset_mode, 'episodes': [],
     }
     output = options.output.resolve()
     record_dir = options.record_dir.resolve() if options.record_dir else None
@@ -102,7 +117,7 @@ def evaluate(options):
             for episode in range(options.episodes):
                 seed = options.seed + episode
                 seed_all(seed)
-                state, info = env.reset(evaluation=True)
+                state, info = reset_evaluation_env(env, reset_mode)
                 if record_dir:
                     record_dir.mkdir(parents=True, exist_ok=True)
                 if record_dir or options.watch:
@@ -221,6 +236,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
     evaluation = modes.add_parser('evaluate')
+    evaluation.add_argument('--reset-mode', choices=['clean', 'legacy'], default='clean', help='Clean controller state per match; legacy reproduces historical sequential runs')
     evaluation.add_argument('--checkpoint', type=Path, default=CHECKPOINT)
     evaluation.add_argument('--episodes', type=int, default=100)
     evaluation.add_argument('--opponent', choices=tuple(OPPONENTS), default='handcrafted')

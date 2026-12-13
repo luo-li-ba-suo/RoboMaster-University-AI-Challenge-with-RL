@@ -1,0 +1,220 @@
+{
+  "protocol": {
+    "reset_mode": "clean",
+    "device": "cpu",
+    "seeds": [
+      2001,
+      2100
+    ],
+    "episodes": 100,
+    "episode_step_limit": 0,
+    "opponent_policy": "same deterministic historical actor_best"
+  },
+  "v1": {
+    "ai_wins": 73,
+    "elite_wins": 27,
+    "draws": 0,
+    "timeouts": 6,
+    "elite_win_ci95": [
+      0.1926958414957653,
+      0.3643211676794473
+    ],
+    "mean_steps": 294.88,
+    "median_steps": 81.5
+  },
+  "v2": {
+    "ai_wins": 58,
+    "elite_wins": 42,
+    "draws": 0,
+    "timeouts": 1,
+    "elite_win_ci95": [
+      0.3279838267435497,
+      0.5179351329695676
+    ],
+    "mean_steps": 157.43,
+    "median_steps": 100.5
+  },
+  "paired": {
+    "improved_for_elite": 28,
+    "worsened_for_elite": 13,
+    "two_sided_exact_mcnemar_p": 0.027533155829587486
+  },
+  "head_to_head": {
+    "protocol": "clean reset, full match, swap roles for each seed",
+    "episodes": [
+      {
+        "seed": 3001,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 52
+      },
+      {
+        "seed": 3002,
+        "v2_side": "blue",
+        "v2_win": 0,
+        "v1_win": 1,
+        "draw": 0,
+        "steps": 57
+      },
+      {
+        "seed": 3003,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 83
+      },
+      {
+        "seed": 3004,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 47
+      },
+      {
+        "seed": 3005,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 67
+      },
+      {
+        "seed": 3006,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 81
+      },
+      {
+        "seed": 3007,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 50
+      },
+      {
+        "seed": 3008,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 44
+      },
+      {
+        "seed": 3009,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 30
+      },
+      {
+        "seed": 3010,
+        "v2_side": "blue",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 72
+      },
+      {
+        "seed": 3001,
+        "v2_side": "red",
+        "v2_win": 0,
+        "v1_win": 1,
+        "draw": 0,
+        "steps": 108
+      },
+      {
+        "seed": 3002,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 81
+      },
+      {
+        "seed": 3003,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 40
+      },
+      {
+        "seed": 3004,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 3581
+      },
+      {
+        "seed": 3005,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 57
+      },
+      {
+        "seed": 3006,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 54
+      },
+      {
+        "seed": 3007,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 41
+      },
+      {
+        "seed": 3008,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 192
+      },
+      {
+        "seed": 3009,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 65
+      },
+      {
+        "seed": 3010,
+        "v2_side": "red",
+        "v2_win": 1,
+        "v1_win": 0,
+        "draw": 0,
+        "steps": 64
+      }
+    ],
+    "v2_wins": 18,
+    "v1_wins": 2,
+    "draws": 0
+  },
+  "training": {
+    "total_steps": 2048,
+    "elapsed_seconds": 67.75725769996643,
+    "model_directory": "/home/qideng/projects/elite-upgrade-runs/reproduction_runs/elite-v2-training",
+    "device": "cuda",
+    "finite_parameters": true,
+    "actor_checkpoint_exists": true,
+    "network_has_lstm": true,
+    "optimizer_steps": 32
+  }
+}

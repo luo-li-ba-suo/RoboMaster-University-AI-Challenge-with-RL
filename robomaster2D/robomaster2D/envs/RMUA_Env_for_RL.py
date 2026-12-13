@@ -133,8 +133,13 @@ class RMUA_Multi_agent_Env(gym.Env):
             self.action_space = [gym.spaces.Box(np.array(actions[1][0]), np.array(actions[1][1])),
                                  gym.spaces.MultiDiscrete(actions[0])]
 
-    def reset(self, evaluation=False):
+    def reset(self, evaluation=False, reset_controller_state=None):
         self.simulator.reset(evaluation)
+        clear_controller = getattr(self.args, 'reset_controller_state', False) if reset_controller_state is None else reset_controller_state
+        if clear_controller:
+            from robomaster2D.envs.kernel_engine import Acts, Act_feedback
+            self.simulator.module_engine.acts = [Acts() for _ in range(self.robot_num)]
+            self.simulator.module_engine.act_feedback = Act_feedback(self.simulator.state)
 
         self.trainer_ids = []
         self.tester_ids = []

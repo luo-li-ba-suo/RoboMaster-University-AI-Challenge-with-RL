@@ -11,6 +11,7 @@ def build_args(num_envs=10, eval_num_envs=None, seed=1, opponent_paths=None):
     if opponent_paths is not None:
         env_args.blue_agents_path = list(opponent_paths)
         env_args.eval_blue_agents_path = list(opponent_paths)
+        env_args.reset_controller_state = 'src.agents.elite_enemy' in opponent_paths
     args = Arguments(if_on_policy=True)  # hyper-parameters of on-policy is different from off-policy
     env_name = 'Robomaster-v0'
     args.config.if_multi_processing = True

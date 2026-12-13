@@ -1,6 +1,6 @@
-# Elite 失败复盘与增强方向
+# Elite v1 失败复盘与增强方向
 
-分析日期：2026-12-13。这里的 AI 指红方历史 `actor_best.pth`；Elite 是蓝方。对手决策见[Elite 决策流程](elite-opponent.md)。
+分析日期：2026-12-13。本文保留v1与legacy协议的历史诊断；新版已提供clean协议，见[v2验收](elite-v2-validation.md)。这里的 AI 指红方历史 `actor_best.pth`；Elite 是蓝方。对手决策见[Elite v1 决策流程](elite-v1.md)。
 
 ## 结论
 
