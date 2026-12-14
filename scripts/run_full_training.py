@@ -1,4 +1,4 @@
-"""Supervise the fixed-source, accelerated 100M-step PPO/LSTM reproduction."""
+"""Supervise the fixed-source, accelerated recurrent or feedforward PPO reproduction."""
 import argparse
 import datetime
 import hashlib
@@ -115,7 +115,8 @@ def plot_metrics(run, output):
     axes[0].plot([r['steps'] for r in evaluations], [r['red_win'] for r in evaluations])
     axes[0].set_ylim(0, 1)
     axes[0].set_ylabel('Evaluation win rate')
-    axes[0].set_title('PPO + LSTM | mixed original opponents | 128-step training protocol')
+    model = 'LSTM' if json.loads((run / 'config.json').read_text())['algorithm']['if_use_rnn'] else 'feedforward'
+    axes[0].set_title(f'PPO + {model} | mixed original opponents | 128-step training protocol')
     axes[1].plot([r['steps'] for r in evaluations], [r['avgR_eval'] for r in evaluations])
     axes[1].set_ylabel('Evaluation reward')
     axes[2].plot([r['steps'] for r in rows], [r['objC'] for r in rows])
@@ -133,10 +134,14 @@ def plot_metrics(run, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--run-name', default='ppo-lstm-full-100m-20261214')
+    parser.add_argument('--run-name')
+    parser.add_argument('--no-lstm', action='store_true')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--skip-final-evaluation', action='store_true')
     options = parser.parse_args()
+    architecture = 'feedforward' if options.no_lstm else 'lstm'
+    if options.run_name is None:
+        options.run_name = 'ppo-feedforward-full-100m-20261215' if options.no_lstm else 'ppo-lstm-full-100m-20261214'
     if Path(options.run_name).name != options.run_name:
         parser.error('run-name must be one directory name')
     output = options.output_dir.resolve()
@@ -150,12 +155,16 @@ def main():
                '--steps', str(target), '--target-step', '65536', '--batch-size', '8192',
                '--num-envs', '16', '--eval-envs', '2', '--eval-episodes', '20',
                '--eval-gap', '180', '--threads', '2', '--seed', '1', '--run-name', options.run_name]
+    if options.no_lstm:
+        command.append('--no-lstm')
     commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     dirty = subprocess.check_output(['git', 'status', '--porcelain'], cwd=ROOT, text=True)
     if dirty:
         raise RuntimeError('The training source must be committed and clean')
     if options.resume:
         original = json.loads((output / 'manifest.json').read_text())
+        if original.get('architecture', 'lstm') != architecture:
+            raise RuntimeError('Continuation architecture mismatch')
         if original['source_commit'] != commit:
             raise RuntimeError('Continuation requires the original source commit')
         recovered = restore_checkpoint(run)
@@ -168,7 +177,9 @@ def main():
         manifest = {'source_commit': commit,
                     'source_tree': subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=ROOT,text=True).strip(),
                     'performance_parent': 'f8afde483f0d8ee95bcf9b54ec59756deae0aaf9',
-                    'branch': 'experiment/ppo-lstm-full-100m', 'source_directory': str(ROOT),
+                    'branch': subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip(),
+                    'architecture': architecture,
+                    'update_path': 'native feedforward PPO (random minibatches with replacement)' if options.no_lstm else 'recurrent PPO (shuffled sequence minibatches)', 'source_directory': str(ROOT),
                     'target_robot_transitions': target, 'from_scratch': True, 'seed': 1,
                     'command': command, 'thread_environment': {k: environment[k] for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},
                     'parallelism_note': '16 train / 2 eval / 2 Torch threads; original PPO hyperparameters, reward and 128-step episodes retained',
@@ -176,7 +187,7 @@ def main():
         atomic_json(output / 'manifest.json', manifest)
         freeze = subprocess.check_output([python,'-m','pip','freeze','--exclude-editable'],env=environment,text=True)
         (output / 'environment-freeze.txt').write_text(freeze)
-    state = {'state':'training', 'source_commit':commit, 'supervisor_pid':os.getpid(),
+    state = {'state':'training', 'architecture':architecture, 'source_commit':commit, 'supervisor_pid':os.getpid(),
              'run_directory':str(run), 'target_steps':target, 'resume':options.resume,
              'recovered_checkpoint':recovered, 'started_at':time.time()}
     atomic_json(output / 'status.json', state)
@@ -246,6 +257,11 @@ def main():
                    ('best-mixed-128',run/'actor_best.pth','mixed',128,'persistent'),
                    ('best-elite-full',run/'actor_best.pth','elite',0,'persistent'),
                    ('best-handcrafted-legacy-reset',run/'actor_best.pth','handcrafted',0,'legacy-reset')]
+            if options.no_lstm:
+                cases = [row for row in cases if row[4] != 'legacy-reset']
+                lstm_reference = ROOT.parent / 'RoboMaster-RL-full-training/reproduction_runs/ppo-lstm-full-100m-20261214/actor_best.pth'
+                if lstm_reference.exists():
+                    cases.append(('lstm-reference-handcrafted-full',lstm_reference,'handcrafted',0,'persistent'))
             for index,(name,checkpoint,opponent,limit,memory) in enumerate(cases):
                 state['evaluation']={'case':name,'completed_cases':index,'total_cases':len(cases)}
                 arguments=[python,'-u','scripts/reproduce.py','evaluate','--checkpoint',str(checkpoint),

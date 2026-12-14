@@ -214,6 +214,7 @@ def train(options):
         raise ValueError('--target-step must exceed num-envs * 2 robots * 128 steps')
     args = build_args(options.num_envs, options.eval_envs, options.seed, OPPONENTS[options.opponent])
     config = args.config
+    config.if_use_rnn = not options.no_lstm
     config.cwd = str(directory)
     config.break_step = options.steps
     config.target_step = options.target_step
@@ -289,6 +290,7 @@ def main():
     evaluation.add_argument('--watch', action='store_true', help='Open the native simulator window at real-time speed')
     evaluation.add_argument('--record-dir', type=Path, help='Save the native simulator screenshot and GIF (one episode only)')
     training = modes.add_parser('train')
+    training.add_argument('--no-lstm', action='store_true', help='Use the existing CNN/MLP feedforward PPO path')
     training.add_argument('--preset', choices=['smoke', 'original'], default='smoke')
     training.add_argument('--max-minutes', type=float)
     training.add_argument('--eval-gap', type=float, default=0)
