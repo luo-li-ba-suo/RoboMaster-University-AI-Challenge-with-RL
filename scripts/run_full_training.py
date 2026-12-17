@@ -115,8 +115,10 @@ def plot_metrics(run, output):
     axes[0].plot([r['steps'] for r in evaluations], [r['red_win'] for r in evaluations])
     axes[0].set_ylim(0, 1)
     axes[0].set_ylabel('Evaluation win rate')
-    model = 'LSTM' if json.loads((run / 'config.json').read_text())['algorithm']['if_use_rnn'] else 'feedforward'
-    axes[0].set_title(f'PPO + {model} | mixed original opponents | 128-step training protocol')
+    config = json.loads((run / 'config.json').read_text())
+    model = 'LSTM' if config['algorithm']['if_use_rnn'] else 'feedforward'
+    protocol = 'full matches' if config['environment']['episode_step'] == 0 else '128-step episodes'
+    axes[0].set_title(f'PPO + {model} | mixed original opponents | {protocol}')
     axes[1].plot([r['steps'] for r in evaluations], [r['avgR_eval'] for r in evaluations])
     axes[1].set_ylabel('Evaluation reward')
     axes[2].plot([r['steps'] for r in rows], [r['objC'] for r in rows])
@@ -135,6 +137,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--run-name')
+    parser.add_argument('--env-id', choices=('Robomaster-v0', 'Robomaster-v1'), default='Robomaster-v0')
     parser.add_argument('--no-lstm', action='store_true')
     parser.add_argument('--resume', action='store_true')
     parser.add_argument('--skip-final-evaluation', action='store_true')
@@ -142,6 +145,8 @@ def main():
     architecture = 'feedforward' if options.no_lstm else 'lstm'
     if options.run_name is None:
         options.run_name = 'ppo-feedforward-full-100m-20261215' if options.no_lstm else 'ppo-lstm-full-100m-20261214'
+        if options.env_id == 'Robomaster-v1':
+            options.run_name = f'ppo-{architecture}-v1-100m'
     if Path(options.run_name).name != options.run_name:
         parser.error('run-name must be one directory name')
     output = options.output_dir.resolve()
@@ -152,6 +157,7 @@ def main():
     environment = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
                        PYTHONPATH=f'{ROOT / "robomaster2D"}:{ROOT}')
     command = [python, '-u', 'scripts/reproduce.py', 'train', '--opponent', 'mixed',
+               '--env-id', options.env_id,
                '--steps', str(target), '--target-step', '65536', '--batch-size', '8192',
                '--num-envs', '16', '--eval-envs', '2', '--eval-episodes', '20',
                '--eval-gap', '180', '--threads', '2', '--seed', '1', '--run-name', options.run_name]
@@ -163,6 +169,8 @@ def main():
         raise RuntimeError('The training source must be committed and clean')
     if options.resume:
         original = json.loads((output / 'manifest.json').read_text())
+        if original.get('env_id', 'Robomaster-v0') != options.env_id:
+            raise RuntimeError('Continuation environment mismatch')
         if original.get('architecture', 'lstm') != architecture:
             raise RuntimeError('Continuation architecture mismatch')
         if original['source_commit'] != commit:
@@ -178,16 +186,16 @@ def main():
                     'source_tree': subprocess.check_output(['git','rev-parse','HEAD^{tree}'],cwd=ROOT,text=True).strip(),
                     'performance_parent': 'f8afde483f0d8ee95bcf9b54ec59756deae0aaf9',
                     'branch': subprocess.check_output(['git','branch','--show-current'],cwd=ROOT,text=True).strip(),
-                    'architecture': architecture,
+                    'architecture': architecture, 'env_id': options.env_id,
                     'update_path': 'native feedforward PPO (random minibatches with replacement)' if options.no_lstm else 'recurrent PPO (shuffled sequence minibatches)', 'source_directory': str(ROOT),
                     'target_robot_transitions': target, 'from_scratch': True, 'seed': 1,
                     'command': command, 'thread_environment': {k: environment[k] for k in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS')},
-                    'parallelism_note': '16 train / 2 eval / 2 Torch threads; original PPO hyperparameters, reward and 128-step episodes retained',
+                    'parallelism_note': '16 train / 2 eval / 2 Torch threads, original PPO hyperparameters and reward',
                     'created_at': datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).isoformat()}
         atomic_json(output / 'manifest.json', manifest)
         freeze = subprocess.check_output([python,'-m','pip','freeze','--exclude-editable'],env=environment,text=True)
         (output / 'environment-freeze.txt').write_text(freeze)
-    state = {'state':'training', 'architecture':architecture, 'source_commit':commit, 'supervisor_pid':os.getpid(),
+    state = {'state':'training', 'architecture':architecture, 'env_id':options.env_id, 'source_commit':commit, 'supervisor_pid':os.getpid(),
              'run_directory':str(run), 'target_steps':target, 'resume':options.resume,
              'recovered_checkpoint':recovered, 'started_at':time.time()}
     atomic_json(output / 'status.json', state)
@@ -265,6 +273,7 @@ def main():
             for index,(name,checkpoint,opponent,limit,memory) in enumerate(cases):
                 state['evaluation']={'case':name,'completed_cases':index,'total_cases':len(cases)}
                 arguments=[python,'-u','scripts/reproduce.py','evaluate','--checkpoint',str(checkpoint),
+                           '--env-id', options.env_id if limit == 0 else 'Robomaster-v0',
                            '--opponent',opponent,'--episodes','100','--seed','10001',
                            '--episode-steps',str(limit),'--rnn-state',memory,'--output',str(output/f'{name}.json')]
                 execute(arguments,output/f'{name}.log')

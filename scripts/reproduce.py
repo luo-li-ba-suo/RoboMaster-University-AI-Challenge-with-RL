@@ -19,6 +19,7 @@ import numpy as np
 import torch
 
 CHECKPOINT = ROOT / 'scripts/results/models/2023-01-04_10-22-01/actor_best.pth'
+ENV_IDS = ('Robomaster-v0', 'Robomaster-v1')
 OPPONENTS = {
     'handcrafted': ['src.agents.handcrafted_enemy'],
     'retreat': ['src.agents.retreat_enemy'],
@@ -55,7 +56,7 @@ def evaluate(options):
         os.environ.setdefault('SDL_VIDEODRIVER', 'dummy')
         os.environ.setdefault('SDL_AUDIODRIVER', 'dummy')
     from robomaster2D.envs.options import Parameters
-    from robomaster2D.envs.RMUA_Env_for_RL import RMUA_Multi_agent_Env
+    from robomaster2D.envs import FullMatchEnv, RMUA_Multi_agent_Env
     from elegantrl_dq.agents.net import MultiAgentActorDiscretePPO
 
     device = torch.device(options.device)
@@ -69,7 +70,7 @@ def evaluate(options):
     parameters.do_plot = [False] * 4
     parameters.blue_agents_path = list(OPPONENTS[options.opponent])
     parameters.eval_blue_agents_path = list(OPPONENTS[options.opponent])
-    env = RMUA_Multi_agent_Env(parameters)
+    env = FullMatchEnv(parameters) if options.env_id == 'Robomaster-v1' else RMUA_Multi_agent_Env(parameters)
     checkpoint = options.checkpoint.resolve()
     weights = torch.load(checkpoint, map_location='cpu', weights_only=True)
     mid_dim, state_dim = weights['vector_net.0.weight'].shape
@@ -87,7 +88,7 @@ def evaluate(options):
         **metadata(), 'checkpoint': str(checkpoint.relative_to(ROOT)) if checkpoint.is_relative_to(ROOT) else str(checkpoint),
         'checkpoint_sha256': hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         'device': str(device), 'opponent': options.opponent,
-        'episode_step_limit': parameters.episode_step,
+        'env_id': options.env_id, 'episode_step_limit': env.args.episode_step,
         'episode_time_seconds': parameters.episode_time,
         'policy': 'deterministic argmax', 'network_has_lstm': recurrent,
         'rnn_state': options.rnn_state if recurrent else 'not applicable (feedforward checkpoint)',
@@ -210,9 +211,18 @@ def train(options):
         raise FileExistsError(f'Choose a new --run-name or --resume: {directory}')
     if options.resume and not (directory / 'progress.json').exists():
         raise FileNotFoundError('A resumable run requires progress.json')
-    if options.target_step <= options.num_envs * 2 * 128:
+    if options.env_id == 'Robomaster-v0' and options.target_step <= options.num_envs * 2 * 128:
         raise ValueError('--target-step must exceed num-envs * 2 robots * 128 steps')
-    args = build_args(options.num_envs, options.eval_envs, options.seed, OPPONENTS[options.opponent])
+    if options.target_step < options.batch_size or options.batch_size < 1:
+        raise ValueError('Expected target-step >= batch-size >= 1')
+    if not options.no_lstm and options.batch_size % 8:
+        raise ValueError('LSTM batch-size must be a multiple of the 8-step sequence length')
+    if options.resume:
+        previous_config = json.loads((directory / 'config.json').read_text())
+        if previous_config.get('env_id', 'Robomaster-v0') != options.env_id:
+            raise ValueError('Cannot resume a different environment version')
+    args = build_args(options.num_envs, options.eval_envs, options.seed, OPPONENTS[options.opponent],
+                      env_id=options.env_id)
     config = args.config
     config.if_use_rnn = not options.no_lstm
     config.cwd = str(directory)
@@ -226,7 +236,6 @@ def train(options):
     args.time_limit_seconds = options.max_minutes * 60 if options.max_minutes else None
     args.initial_steps = 0
     if options.resume:
-        previous_config = json.loads((directory / 'config.json').read_text())
         for key in ('num_envs', 'target_step', 'batch_size', 'random_seed', 'if_use_rnn'):
             if previous_config['algorithm'][key] != getattr(config, key):
                 raise ValueError(f'Resume configuration mismatch: {key}')
@@ -259,10 +268,12 @@ def train(options):
     args.on_iteration = on_iteration
     try:
         config_path = directory / ('resume-config.json' if options.resume else 'config.json')
-        write_json(config_path, {**metadata(), 'algorithm': vars(config), 'environment': args.env.args.get_dict(),
+        write_json(config_path, {**metadata(), 'env_id': args.env.env_name,
+                                 'algorithm': vars(config), 'environment': args.env.args.get_dict(),
                                  'time_budget_seconds': args.time_limit_seconds,
                                  'resume_note': 'Model/optimizer continuation; simulator trajectories and RNG are restarted' if options.resume else None})
         result = train_and_evaluate(args)
+        result['env_id'] = args.env.env_name
         result['finite_parameters'] = all(bool(torch.isfinite(p).all()) for p in args.agent.act.parameters())
         result['actor_checkpoint_exists'] = (directory / 'actor.pth').is_file()
         result['network_has_lstm'] = bool(args.agent.act.if_use_rnn)
@@ -281,7 +292,8 @@ def main():
     evaluation.add_argument('--checkpoint', type=Path, default=CHECKPOINT)
     evaluation.add_argument('--episodes', type=int, default=100)
     evaluation.add_argument('--opponent', choices=tuple(OPPONENTS), default='handcrafted')
-    evaluation.add_argument('--episode-steps', type=int, default=128, help='Original repository default: 128; 0: full 180-second match')
+    evaluation.add_argument('--env-id', choices=ENV_IDS, default=ENV_IDS[0])
+    evaluation.add_argument('--episode-steps', type=int, help='v0 default: 128; 0: full match (required for v1 if set)')
     evaluation.add_argument('--rnn-state', choices=['persistent', 'legacy-reset'], default='persistent')
     evaluation.add_argument('--device', default='cuda')
     evaluation.add_argument('--seed', type=int, default=1)
@@ -290,6 +302,7 @@ def main():
     evaluation.add_argument('--watch', action='store_true', help='Open the native simulator window at real-time speed')
     evaluation.add_argument('--record-dir', type=Path, help='Save the native simulator screenshot and GIF (one episode only)')
     training = modes.add_parser('train')
+    training.add_argument('--env-id', choices=ENV_IDS, default=ENV_IDS[0])
     training.add_argument('--no-lstm', action='store_true', help='Use the existing CNN/MLP feedforward PPO path')
     training.add_argument('--preset', choices=['smoke', 'original'], default='smoke')
     training.add_argument('--max-minutes', type=float)
@@ -307,6 +320,10 @@ def main():
     training.add_argument('--run-name', default=time.strftime('train-smoke-%Y%m%d-%H%M%S'))
     options = parser.parse_args()
     if options.mode == 'evaluate':
+        if options.episode_steps is None:
+            options.episode_steps = 0 if options.env_id == 'Robomaster-v1' else 128
+        if options.env_id == 'Robomaster-v1' and options.episode_steps != 0:
+            parser.error('Robomaster-v1 uses full matches. Use v0 for a step limit.')
         if options.episodes < 1 or options.episode_steps < 0:
             parser.error('episodes must be positive and episode-steps nonnegative')
         if options.watch and options.record_dir:

@@ -141,8 +141,10 @@ class ActorDiscretePPO(nn.Module):
 
 class MultiAgentActorDiscretePPO(nn.Module):
     def __init__(self, mid_dim, state_dim, action_dim, if_use_cnn=False, state_cnn_channel=6,
-                 if_use_conv1D=True, state_seq_len=30, if_use_rnn=False, rnn_state_size=128, LSTM_or_GRU=True):
+                 if_use_conv1D=True, state_seq_len=30, if_use_rnn=False, rnn_state_size=128, LSTM_or_GRU=True,
+                 restore_next_memory=False):
         super().__init__()
+        self.restore_next_memory = restore_next_memory
         self.action_dim = action_dim
         self.Multi_Discrete = True
         self.if_use_cnn = if_use_cnn
@@ -243,16 +245,19 @@ class MultiAgentActorDiscretePPO(nn.Module):
         if self.if_use_rnn:
             batch_size = state.shape[0]
             sequence_length = state.shape[1]
-            rnn_size = rnn_state[0].shape[-1]
             rnn_state_ = [s[:, 0, :] for s in rnn_state]
             results = []
             for i in range(sequence_length):
                 result, rnn_state_ = self.forward(state[:, i, :],
                                                   state_cnn[:, i, ...] if self.if_use_cnn else None,
                                                   rnn_state_)
-                mask = done_mask[:, i].view(batch_size, 1).repeat(1, rnn_size)
-                rnn_state_ = [s_ * mask for s_ in rnn_state_]
-                rnn_state_ = [s_ + (-mask+1)*s[:, i, :] for s_, s in zip(rnn_state_, rnn_state)]
+                if i + 1 < sequence_length:
+                    mask = done_mask[:, i].view(batch_size, 1)
+                    # v1 restores the next trajectory's recorded input memory at a break.
+                    # Keep the historical v0 replay convention for reproducibility.
+                    start = i + 1 if self.restore_next_memory else i
+                    rnn_state_ = [h * mask + (1 - mask) * saved[:, start, :]
+                                  for h, saved in zip(rnn_state_, rnn_state)]
                 results.append(result)
             result = torch.cat(results, dim=1).view(batch_size, sequence_length, -1)
         else:

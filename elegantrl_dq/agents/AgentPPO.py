@@ -439,6 +439,7 @@ class MultiEnvDiscretePPO(AgentPPO):
         self.state_dim = state_dim
         self.observation_matrix_shape = observation_matrix_shape
         self.max_step = max_step
+        self.full_match = getattr(env, 'env_name', None) == 'Robomaster-v1'
         self.device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         self.get_reward_sum = self.get_reward_sum_gae if if_use_gae else self.get_reward_sum_raw
         self.actor_obs_dim = state_dim
@@ -459,6 +460,7 @@ class MultiEnvDiscretePPO(AgentPPO):
             self.cri = self.act.critic
         else:
             self.act = MultiAgentActorDiscretePPO(net_dim, self.actor_obs_dim, action_dim, if_use_cnn=if_use_cnn,
+                                                  restore_next_memory=self.full_match,
                                                   if_use_rnn=self.if_use_rnn, rnn_state_size=self.rnn_hidden_size,
                                                   LSTM_or_GRU=self.LSTM_or_GRU,
                                                   state_cnn_channel=observation_matrix_shape[0],
@@ -515,6 +517,7 @@ class MultiEnvDiscretePPO(AgentPPO):
         self.env_num = env.env_num
         self.state, self.info_dict = env.reset()
         self.total_trainers_envs = np.array([info['trainers_'] for info in self.info_dict], dtype=object)
+        self.episode_rewards = [{n: 0.0 for n in trainers} for trainers in self.total_trainers_envs]
         self.total_testers_envs = np.array([info['testers_'] for info in self.info_dict], dtype=object)
         if self.if_use_rnn:
             self.rnn_state_trainers = [{trainer: self.init_rnn_hidden_states() for trainer in trainers}
@@ -556,7 +559,9 @@ class MultiEnvDiscretePPO(AgentPPO):
         episode_rewards = list()
         win_rate = list()
         priority_init_rate = list()
-        episode_reward = [{trainer_id: 0 for trainer_id in trainers} for trainers in self.total_trainers_envs]
+        # A full match can span several updates. Only completed returns enter the log.
+        episode_reward = self.episode_rewards if self.full_match else [
+            {trainer_id: 0 for trainer_id in trainers} for trainers in self.total_trainers_envs]
         env.display_characters("正在采样...")
         # states.size: [env_num, trainer_num, state_size]
         states_envs = self.state
@@ -884,14 +889,16 @@ class MultiEnvDiscretePPO(AgentPPO):
                     for trainer in trainers:
                         assert len(self.last_states['vector'][env_id][trainer]) == len(self.last_states['extra'][env_id][trainer]), f"env_id{env_id} trainer{trainer} {len(self.last_states['vector'][env_id][trainer])} != {len(self.last_states['extra'][env_id][trainer])}"
         # 由代码逻辑可知episode_rewards中不会包含不完整轨迹的回报
-        logging_list.append(np.mean(episode_rewards))
-        logging_list.append(np.mean(win_rate))
-        logging_list.append(np.mean(priority_init_rate))
+        logging_list.extend(np.mean(values) if values else None
+                            for values in (episode_rewards, win_rate, priority_init_rate))
         return logging_list, real_step
 
     def evaluate(self, env_eval, if_save=True, steps=0, log_tuple=None, logger=None):
         if log_tuple is None:
             log_tuple = [0, 0, 0, 0, 0, 0]
+        # No match may have ended in a short batch. Keep missing metrics null in JSON.
+        def metric(index, precision):
+            return 'n/a' if log_tuple[index] is None else f'{log_tuple[index]:8.{precision}f}'
         if time.time() - self.eval_time > self.eval_gap or not if_save:
             self.eval_time = time.time()
             infos_dict = {}
@@ -1112,7 +1119,7 @@ class MultiEnvDiscretePPO(AgentPPO):
             print(f"---Iteration {self.iteration} Steps:{steps:8.2e}".ljust(30, "-"),
                   f"\n| Evaluated {self.eval_times} times".ljust(30, " ") + "|",
                   f"\n| cost time:{time.time() - self.eval_time:8.2f} s".ljust(30, " ") + "|",
-                  f"\n| r_avg:{log_tuple[3]:8.2f}".ljust(30, " ") + "|",
+                  f"\n| r_avg:{metric(3, 2)}".ljust(30, " ") + "|",
                   f"\n| eval_return_avg:{discounted_returns:8.2f}".ljust(30, " ") + "|",
                   f"\n| eval_r_avg:{r_avg:8.2f}".ljust(30, " ") + "|",
                   f"\n| eval_r_max:{self.r_max:8.2f}".ljust(30, " ") + "|",
@@ -1126,8 +1133,8 @@ class MultiEnvDiscretePPO(AgentPPO):
                   f"\n| red_draw_rate:{infos_dict['red_draw_rate']:.2f}".ljust(30, " ") + "|",
                   f"\n| new red_win_rate:{infos_dict['red_win']:.2f}".ljust(30, " ") + "|",
                   f"\n| new red_fail_rate:{infos_dict['red_fail']:.2f}".ljust(30, " ") + "|",
-                  f"\n| win_rate_training: {log_tuple[4]:8.4f}".ljust(30, " ") + "|",
-                  f"\n| priority_init_rate: {log_tuple[5]:8.4f}".ljust(30, " ") + "|",
+                  f"\n| win_rate_training: {metric(4, 4)}".ljust(30, " ") + "|",
+                  f"\n| priority_init_rate: {metric(5, 4)}".ljust(30, " ") + "|",
                   "\n---------------------------------".ljust(30, "-"))
         else:
             if logger:
@@ -1141,11 +1148,11 @@ class MultiEnvDiscretePPO(AgentPPO):
                                'win_rate_training': log_tuple[4]}
                 logger.log(train_infos, step=steps)
             print(f"---Iteration {self.iteration} Steps:{steps:8.2e}".ljust(30, "-"),
-                  f"\n| r_avg:{log_tuple[3]:8.2f}".ljust(30, " ") + "|",
+                  f"\n| r_avg:{metric(3, 2)}".ljust(30, " ") + "|",
                   f"\n| critic loss: {log_tuple[0]:8.4f}".ljust(30, " ") + "|",
                   f"\n| actor loss: {log_tuple[1]:8.4f}".ljust(30, " ") + "|",
                   f"\n| logprob: {log_tuple[2]:8.4f}".ljust(30, " ") + "|",
-                  f"\n| win_rate: {log_tuple[4]:8.4f}".ljust(30, " ") + "|",
+                  f"\n| win_rate: {metric(4, 4)}".ljust(30, " ") + "|",
                   "\n---------------------------------".ljust(30, "-"))
 
     def get_one_hot_other_actions(self, robot_id, actions):
@@ -1238,6 +1245,8 @@ class MultiEnvDiscretePPO(AgentPPO):
                 for trainer in self.total_trainers_envs[env_id]:
                     if trainer in state_samples[env_id]:
                         data_len = len(state_samples[env_id][trainer])
+                        if not data_len:  # Robot was already out for this entire rollout.
+                            continue
                         if self.use_extra_state_for_critic:
                             value = self.cri_target(torch.cat((state_samples[env_id][trainer],
                                                                extra_state_samples[env_id][trainer]), dim=-1),
@@ -1285,7 +1294,12 @@ class MultiEnvDiscretePPO(AgentPPO):
                         logprobs.append(logprob)
                         advantages.append(advantage)
                         if self.if_use_rnn:
-                            done_masks.append(mask_samples[env_id][trainer]/self.gamma)
+                            carry = mask_samples[env_id][trainer] / self.gamma
+                            if self.full_match:
+                                # The next flattened row belongs to a different robot or worker.
+                                # This is a replay boundary only; GAE has already bootstrapped.
+                                carry[-1] = 0
+                            done_masks.append(carry)
             states = torch.cat(states)
             if self.use_extra_state_for_critic:
                 extra_states = torch.cat(extra_states)

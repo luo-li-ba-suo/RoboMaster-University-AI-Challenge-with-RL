@@ -1,5 +1,7 @@
 # Robomaster AI Challenge仿真环境
 
+**模拟器 2.1.0** 新增 [Robomaster-v1 完整比赛训练](docs/robomaster-v1.md)。使用 `--env-id Robomaster-v1` 让同一局比赛跨越 PPO 更新，保留机器人状态和 LSTM 记忆。原命令默认使用 `Robomaster-v0`，方便复现 128 步截断实验。
+
 视频演示：
 https://m.bilibili.com/video/BV1Xe411N7rC
 ![img.png](img.png)
