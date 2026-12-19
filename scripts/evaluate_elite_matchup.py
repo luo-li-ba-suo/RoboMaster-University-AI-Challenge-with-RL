@@ -25,8 +25,8 @@ def main():
     for red_v2 in (False,True):
         parameters=Parameters()
         parameters.episode_step=0
-        parameters.red_agents_path=['src.agents.elite_enemy' if red_v2 else 'src.agents.elite_v1_enemy']
-        parameters.blue_agents_path=['src.agents.elite_v1_enemy' if red_v2 else 'src.agents.elite_enemy']
+        parameters.red_agents_path=['src.agents.elite_v2_enemy' if red_v2 else 'src.agents.elite_v1_enemy']
+        parameters.blue_agents_path=['src.agents.elite_v1_enemy' if red_v2 else 'src.agents.elite_v2_enemy']
         parameters.eval_blue_agents_path=list(parameters.blue_agents_path)
         seed_all(args.seed)
         env=RMUA_Multi_agent_Env(parameters)

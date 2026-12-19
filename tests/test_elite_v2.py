@@ -5,15 +5,15 @@ import numpy as np
 
 from robomaster2D.envs.options import Parameters
 from robomaster2D.envs.RMUA_Env_for_RL import RMUA_Multi_agent_Env
-from robomaster2D.envs.src.agents.elite_enemy import My_Agent
+from robomaster2D.envs.src.agents.elite_v2_enemy import My_Agent
 from scripts.reproduce import reset_evaluation_env, seed_all
 
 
 class EliteV2Tests(unittest.TestCase):
     def make_env(self):
         parameters=Parameters()
-        parameters.blue_agents_path=['src.agents.elite_enemy']
-        parameters.eval_blue_agents_path=['src.agents.elite_enemy']
+        parameters.blue_agents_path=['src.agents.elite_v2_enemy']
+        parameters.eval_blue_agents_path=['src.agents.elite_v2_enemy']
         return RMUA_Multi_agent_Env(parameters)
 
     def test_clean_reset_removes_previous_controller_motion_and_fire(self):
@@ -93,7 +93,7 @@ class EliteV2Tests(unittest.TestCase):
         try:
             reset_evaluation_env(env)
             agent=env.simulator.agents[1]
-            self.assertEqual(agent.name,'elite_enemy')
+            self.assertEqual(agent.name,'elite_v2_enemy')
             state=env.simulator.state
             for robot,point in zip(state.robots,[[50,150],[250,50],[50,50],[100,50]]):
                 robot.center=np.array(point,dtype=float)

@@ -1,6 +1,6 @@
 # Elite v2 升级与验收
 
-完成日期：2026-12-13。保留 v1 对照，将 `elite` 升级为 v2，重点处理停滞、有效输出和受压机动。决策与参数见[新版流程](elite-opponent.md)，历史失败证据见[v1失败复盘](elite-failure-analysis.md)。
+完成日期：2026-12-13。保留 v1 对照，将 `elite` 升级为 v2，重点处理停滞、有效输出和受压机动。决策与参数见[新版流程](elite-v2.md)，历史失败证据见[v1失败复盘](elite-failure-analysis.md)。
 
 ## 正式对照
 
@@ -32,13 +32,13 @@
 ```bash
 source .venv/bin/activate
 python scripts/reproduce.py evaluate --opponent elite-v1 --reset-mode clean --seed 2001 --episodes 100 --episode-steps 0 --device cpu --output reproduction_runs/v1-clean.json
-python scripts/reproduce.py evaluate --opponent elite --reset-mode clean --seed 2001 --episodes 100 --episode-steps 0 --device cpu --output reproduction_runs/v2-clean.json
-python scripts/reproduce.py evaluate --watch --opponent elite --reset-mode clean --episode-steps 0 --episodes 100
-python scripts/reproduce.py train --opponent elite --run-name my-elite-v2
+python scripts/reproduce.py evaluate --opponent elite-v2 --reset-mode clean --seed 2001 --episodes 100 --episode-steps 0 --device cpu --output reproduction_runs/v2-clean.json
+python scripts/reproduce.py evaluate --watch --opponent elite-v2 --reset-mode clean --episode-steps 0 --episodes 100
+python scripts/reproduce.py train --opponent elite-v2 --run-name my-elite-v2
 python scripts/evaluate_elite_matchup.py --seed 3001 --episodes-per-side 10 --reset-mode clean --output reproduction_runs/v2-vs-v1.json
 ```
 
-`mixed-elite` 现在混合原进攻、撤退和v2；v1单独保留为 `elite-v1`。复现历史连续评估须使用 `--reset-mode legacy`；历史Elite失败工具已固定使用v1及旧协议。
+`mixed-elite` 在 v2 发布时混合原进攻、撤退和v2；v1单独保留为 `elite-v1`。复现历史连续评估须使用 `--reset-mode legacy`；历史Elite失败工具已固定使用v1及旧协议。
 
 ## 数据与版本记录
 

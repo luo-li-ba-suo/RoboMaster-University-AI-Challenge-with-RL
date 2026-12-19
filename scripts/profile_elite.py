@@ -1,0 +1,76 @@
+"""Profile v2 mirror matches or paired Elite v3 vs v2 games."""
+import argparse
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from scripts.evaluate_elite_matchup import Parameters, RMUA_Multi_agent_Env, reset_evaluation_env, seed_all
+from scripts.reproduce import write_json
+
+
+def match(seed, red, blue):
+    p = Parameters()
+    p.episode_step = 0
+    p.red_agents_path = ['src.agents.' + red]
+    p.eval_blue_agents_path = p.blue_agents_path = ['src.agents.' + blue]
+    seed_all(seed)
+    env = RMUA_Multi_agent_Env(p)
+    try:
+        seed_all(seed)
+        reset_evaluation_env(env)
+        sim = env.simulator
+        robots = sim.state.robots
+        stats = [dict(alive=0, crossfire=0, split=0, escape=0, far=0,
+                      loss=0, far_loss=0, cross_loss=0) for _ in robots]
+        first = []
+        for t in range(int(p.episode_time * p.frame_num_one_second / p.frame_num_one_step) + 2):
+            hp = [r.hp for r in robots]
+            _, _, done, info = env.step([None] * 4)
+            for i, robot in enumerate(robots):
+                if hp[i] <= 0:
+                    continue
+                if robot.hp <= 0:
+                    if not first:
+                        first.append(t)
+                    if first[0] == t:
+                        first.append(i)
+                decisions = sim.agents[i // 2].last_decisions
+                action = decisions[i]
+                row = stats[i]
+                loss = int(hp[i] - robot.hp)
+                row['alive'] += 1
+                row['loss'] += loss
+                if action['threats'] == 2:
+                    row['crossfire'] += 1
+                    row['cross_loss'] += loss
+                if action['threats'] == 0:
+                    row['far'] += 1
+                    row['far_loss'] += loss
+                if action['mode'] == 'escape':
+                    row['escape'] += 1
+                if hp[i ^ 1] > 0 and action['target'] != decisions[i ^ 1]['target']:
+                    row['split'] += 1
+            if done:
+                return dict(seed=seed, red=red, blue=blue, steps=t + 1,
+                            win=int(info['win']) - int(info['fail']), first=first, stats=stats)
+        raise RuntimeError(f'Game did not terminate for seed {seed}')
+    finally:
+        env.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--mirror', action='store_true')
+    parser.add_argument('--seed', type=int, required=True)
+    parser.add_argument('--count', type=int, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.count < 1:
+        parser.error('count must be positive')
+    old, new = 'elite_v2_enemy', 'elite_enemy'
+    sides = [(old, old)] if args.mirror else [(new, old), (old, new)]
+    rows = [match(seed, red, blue) for seed in range(args.seed, args.seed + args.count)
+            for red, blue in sides]
+    write_json(args.output, rows)

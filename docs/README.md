@@ -4,7 +4,7 @@
 | --- | --- |
 | [环境与结果复现](reproduction.md) | WSL2 / RTX 5080 安装依赖、比赛长度、历史模型、LSTM 修复与 GPU 训练验证 |
 | [对手升级与观战](opponents.md) | 对手选择、训练入口、原生实时观战和 100 局对照 |
-| [Elite v2 决策流程](elite-opponent.md) | 有效输出、脱困、受压机动及重置协议 |
+| [Elite v3 自对战复盘](elite-opponent.md) | 双线暴露、移动提前量和 80 局换边验证 |
 | [Elite v2 验收](elite-v2-validation.md) | 新旧同协议100局对照、直接对战与训练验证 |
 | [Elite v1 历史流程](elite-v1.md) | 旧版集火评分、A*和局部运动参数 |
 | [Elite 失败复盘](elite-failure-analysis.md) | 原评估失败分类、逐步重放证据、跨局状态限制与改进优先级 |
