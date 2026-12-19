@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from robomaster2D.envs.src.agents.elite_enemy import My_Agent, EliteV2, EliteV4
+from robomaster2D.envs.src.agents.elite_v5_enemy import My_Agent, EliteV2, EliteV4
 
 
 class SpacingTests(unittest.TestCase):

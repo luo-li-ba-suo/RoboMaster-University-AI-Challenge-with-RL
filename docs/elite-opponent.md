@@ -1,33 +1,42 @@
-# Elite v5 自对战复盘
+# Elite v6 自对战复盘
 
-`elite` 及 `mixed-elite` 中的 Elite 使用 [v5](../robomaster2D/robomaster2D/envs/src/agents/elite_enemy.py)。`elite-v4` 保留[上一版](elite-v4.md)。新版本改变横移时机和期望距离，沿用 v4 的选敌、射击补偿与过热处理。
+`elite` 和 `mixed-elite` 中的 Elite 使用 [v6](../robomaster2D/robomaster2D/envs/src/agents/elite_enemy.py)。`elite-v5` 保留[上一版策略](elite-v5.md)。
 
-## 独自接敌时损失偏高
+## 镜像赛与回放
 
-[24 局 v4 镜像赛](results/elite-v4-self.json)采用种子 10101–10124，红方 13 胜、蓝方 11 胜。只统计每步开始时四车均存活的阶段，包含首车阵亡当步。单车有几何威胁而队友没有时记为独自接敌，沿用 v4 的 335 厘米和高障碍判定。这不能直接表示队友能否支援，也不能确定伤害来自哪台车。
+[24 局 v5 镜像赛](results/elite-v5-self.json)使用种子 12101–12124，红方 8 胜、蓝方 16 胜。以下只统计每步开始时四车均存活的阶段，包含首车阵亡当步。胜败双方各有 2746 个机器人步。
 
-胜方独自接敌 439 个机器人步，损失 2080 HP，平均每步 4.74 HP。败方 425 步损失 2640 HP，平均每步 6.21 HP。两组暴露时间接近，值得测试能否降低暴露期间的损失。
+| 指标 | 胜方 | 败方 |
+|---|---:|---:|
+| 发弹量 | 1294 | 1350 |
+| 所选目标在 400 厘米外时的发弹量 | 146 | 230 |
+| 脱困步数 | 299 | 250 |
+| 脱困时损失的 HP | 340 | 900 |
 
-## 方案选择
+败方脱困次数是否更多不能从步数推断。回放种子 12107，2 号车在第 47 步（从 0 开始）触发脱困。20 个位置样本间累计移动约 142 厘米，首尾位移却约为 0。它在脱困期间损失了 100 HP。这个例子说明首尾位移不能区分绕行和卡死，不能由此断定脱困造成了全部损失。
 
-在 10101–10112 换边赛里，优先派队友支援的候选 10 胜 13 负 1 平。尝试在进入近距离前横移，得到 17 胜 7 负，其中 1 局超时。继续在 10113–10124 换边，仍为 17 胜 7 负。
+## 改动
 
-v5 在目标距离小于 430 厘米、无遮挡且未执行脱困时，沿目标切线横移，并按距离差调整靠近或后退速度，目标距离为 350 厘米。按当前速度外推三步并向侧方偏移 45 厘米，若预估位置与墙、障碍或机器人冲突，就反向绕行。最后复用三步避障评分，关闭原有的近距离偏好。这个分支也覆盖原先的受压撤退机动。视线受阻、更远或脱困时仍走旧逻辑。没有调整引擎射程或伤害。
+1. 在 20 个位置的窗口内，若首尾相距不足 8 厘米，但中途有位置距当前位置超过 30 厘米，就重新积累轨迹。小范围受阻仍由旧脱困逻辑处理。大范围反复打转可能因此推迟触发。
+2. 沿用 v5 的选敌结果。若该目标不满足距离小于 390 厘米、高障碍无遮挡且友军未挡线这三个条件，检查另一台敌车。只有备选满足全部条件才切换。
+3. 当选定目标距离超过 400 厘米，取消本步射击并朝向目标。引擎先移动子弹和判定碰撞，再检查消失。超过 300 厘米后子弹每步大概率消失，400 厘米是策略阈值。选定目标与引擎实际瞄准对象可能不同。
 
-## 冻结策略后的验证
+开发种子 12101–12112 换边后，远距离停火方案为 15 胜 9 负，叠加固定频率变向只得 12 胜 12 负，故舍弃固定变向。扩展到 12101–12124，停火加轨迹判断为 28 胜 20 负，再加入备选目标为 32 胜 16 负。开发数据只用于选方案。
 
-[50 个新种子换边](results/elite-v5-final.json)共 100 局，v5 **74 胜 26 负**，红方 38 胜，蓝方 36 胜。26 个种子双胜、22 个各胜一局、2 个双负，无超时。对净胜负非零的 28 个种子做双侧精确符号检验，p 约 0.000003。
+## 冻结后的验证
 
-首车阵亡前，v5 独自接敌 1542 步损失 7420 HP，v4 为 1642 步损失 12600 HP，平均每步分别为 4.81 和 7.67 HP。v5 在全场累计 1876 个脱困步，v4 为 1193 个，后续可复查边角停滞与主动定点是否混淆。
+[50 个新种子的换边赛](results/elite-v6-final.json)使用 13101–13150，v6 共 **65 胜 35 负**。红方 33 胜，蓝方 32 胜。19 个种子双胜，27 个各胜一局，4 个双负。剔除净胜为零的种子后，双侧精确符号检验 p 约为 0.0026。种子 13102 中 v6 执红的一局达到时间上限。
 
-同一历史前馈 PPO 权重、确定性 CPU 推理、完整比赛、每局清控制器，种子 2001–2100。Elite 从 [v4 的 77 胜](results/elite-v4-clean-2001-2100.json)到 [v5 的 78 胜](results/elite-v5-clean-2001-2100.json)，17 局由负转胜，16 局由胜转负。超时从 2 局增至 3 局，v5 超时种子为 2052、2058、2097。对 PPO 的提升没有明确证据。
+首车阵亡前双方各有 11104 个机器人步。v6 脱困 423 步，损失 1400 HP，v5 脱困 1084 步，损失 2680 HP。总损失下降，单个脱困步的平均损失却从 2.47 增至 3.31 HP。v6 对 400 厘米外目标的发弹量为零，v5 为 788 发。全场两车分选不同目标的机器人步数从 1100 增至 2994，集火与临时换目标的取舍仍值得复查。
+
+[历史 PPO 对 v5](results/elite-v5-clean-2001-2100.json) 和 [对 v6](results/elite-v6-clean-2001-2100.json) 均为 22 胜 78 负。相同的历史前馈权重、CPU 确定性推理、完整比赛、每局清空控制器、种子 2001–2100。14 局从 PPO 胜变负，14 局反向翻转。两版各 3 局超时，v6 的超时种子为 2006、2064、2078。对 v5 的优势未转化为对这个 PPO 的净胜率提升。
 
 ## 复现
 
-下列命令在已安装依赖的 Linux 仓库根目录执行。规则对战记录的 win 按红方取 1、0、-1，分别代表胜、平、负。PPO 记录中红方为 PPO。isolated 和 isolated_loss 记录首车阵亡前的独自接敌步数及同期掉血，slow 和 slow_loss 记录该阶段单步位移小于 5 厘米的步数和掉血。
+在已安装依赖的 Linux 仓库根目录执行。规则对战的 win 为红方胜 1、平 0、负 -1。新增统计字段均限于首车阵亡前，escape_open、escape_loss 为脱困步数及期间掉血，long_shots 按步初所选目标距离计数，close、close_loss 为距离小于 280 厘米的步数和同期损失。
 
 ```bash
-python scripts/profile_elite.py --baseline v4 --mirror --seed 10101 --count 24 --output reproduction_runs/v4-self.json
-python scripts/profile_elite.py --baseline v4 --seed 11101 --count 50 --output reproduction_runs/v5-final.json
-python scripts/reproduce.py evaluate --opponent elite --device cpu --seed 2001 --episodes 100 --episode-steps 0 --reset-mode clean --output reproduction_runs/ppo-v5.json
+python scripts/profile_elite.py --baseline v5 --mirror --seed 12101 --count 24 --output reproduction_runs/v5-self.json
+python scripts/profile_elite.py --baseline v5 --seed 13101 --count 50 --output reproduction_runs/v6-final.json
+python scripts/reproduce.py evaluate --opponent elite --device cpu --seed 2001 --episodes 100 --episode-steps 0 --reset-mode clean --output reproduction_runs/ppo-v6.json
 ```

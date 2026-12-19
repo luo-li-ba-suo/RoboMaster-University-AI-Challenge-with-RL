@@ -63,6 +63,8 @@ https://m.bilibili.com/video/BV1Xe411N7rC
 
 完整文档见 [docs 索引](docs/README.md)，包含 [Elite 决策流程](docs/elite-opponent.md)和[失败复盘](docs/elite-failure-analysis.md)。
 
-[Elite v5](docs/elite-opponent.md) 对 v4 取得 74 胜 26 负，对历史 PPO 取得 78 胜 22 负。
+[Elite v6](docs/elite-opponent.md) 对 v5 取得 65 胜 35 负，对历史 PPO 仍为 78 胜 22 负。
+
+[Elite v5](docs/elite-v5.md) 对 v4 取得 74 胜 26 负，对历史 PPO 取得 78 胜 22 负。
 
 [Elite v4](docs/elite-v4.md) 对历史 PPO 取得 77 胜 23 负，对 v3 取得 52 胜 48 负。[Elite v3](docs/elite-v3.md) 在 80 局换边对战中以 69 胜 11 负击败 v2。Elite v2已加入脱困、火力可达性和受压机动；同协议独立100局中旧模型胜率73%→58%，见 [v2验收](docs/elite-v2-validation.md)。
