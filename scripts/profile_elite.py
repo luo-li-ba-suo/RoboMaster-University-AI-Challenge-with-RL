@@ -1,4 +1,4 @@
-"""Profile v2 mirror matches or paired Elite v3 vs v2 games."""
+"""Profile mirror matches or paired games between adjacent Elite versions."""
 import argparse
 from pathlib import Path
 import sys
@@ -23,10 +23,11 @@ def match(seed, red, blue):
         sim = env.simulator
         robots = sim.state.robots
         stats = [dict(alive=0, crossfire=0, split=0, escape=0, far=0,
-                      loss=0, far_loss=0, cross_loss=0) for _ in robots]
+                      opening=0, shots=0, turning=0, turn_loss=0, exposed=0, opening_loss=0, loss=0, far_loss=0, cross_loss=0) for _ in robots]
         first = []
         for t in range(int(p.episode_time * p.frame_num_one_second / p.frame_num_one_step) + 2):
             hp = [r.hp for r in robots]
+            before = [(r.angle, r.bullet) for r in robots]
             _, _, done, info = env.step([None] * 4)
             for i, robot in enumerate(robots):
                 if hp[i] <= 0:
@@ -40,6 +41,14 @@ def match(seed, red, blue):
                 action = decisions[i]
                 row = stats[i]
                 loss = int(hp[i] - robot.hp)
+                if all(h > 0 for h in hp):
+                    row['opening'] += 1
+                    row['shots'] += int(before[i][1] - robot.bullet)
+                    row['opening_loss'] += loss
+                    row['exposed'] += int(action['threats'] == 2)
+                    if abs((robot.angle - before[i][0] + 180) % 360 - 180) > 6:
+                        row['turning'] += 1
+                        row['turn_loss'] += loss
                 row['alive'] += 1
                 row['loss'] += loss
                 if action['threats'] == 2:
@@ -66,10 +75,13 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--baseline', choices=['v2', 'v3'], default='v2',
+                        help='Mirror this version or compare it with its successor')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('count must be positive')
-    old, new = 'elite_v2_enemy', 'elite_enemy'
+    old, new = (('elite_v2_enemy', 'elite_v3_enemy') if args.baseline == 'v2'
+                else ('elite_v3_enemy', 'elite_enemy'))
     sides = [(old, old)] if args.mirror else [(new, old), (old, new)]
     rows = [match(seed, red, blue) for seed in range(args.seed, args.seed + args.count)
             for red, blue in sides]

@@ -1,6 +1,6 @@
 # 升级对手与观战
 
-当前 `elite` 为 [v3](elite-opponent.md)，`elite-v2` 为 v2，旧版保留为 `elite-v1`。新版同协议验收：旧模型胜率73%→58%，v2对v1直接对战18胜2负，见[v2验收](elite-v2-validation.md)。
+当前 `elite` 为 [v4](elite-opponent.md)，`elite-v3` 保留 v3，`elite-v2` 为 v2，旧版保留为 `elite-v1`。新版同协议验收：旧模型胜率73%→58%，v2对v1直接对战18胜2负，见[v2验收](elite-v2-validation.md)。
 
 下面的97%/73%表格记录最初v1的legacy连续测试。
 
