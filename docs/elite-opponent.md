@@ -1,40 +1,33 @@
-# Elite v4 自对战复盘
+# Elite v5 自对战复盘
 
-[当前策略](../robomaster2D/robomaster2D/envs/src/agents/elite_enemy.py)使用 `elite` 或 `mixed-elite`。旧版用 `elite-v3`，见 [v3 战术](elite-v3.md)。
+`elite` 及 `mixed-elite` 中的 Elite 使用 [v5](../robomaster2D/robomaster2D/envs/src/agents/elite_enemy.py)。`elite-v4` 保留[上一版](elite-v4.md)。新版本改变横移时机和期望距离，沿用 v4 的选敌、射击补偿与过热处理。
 
-## 首车阵亡前发生了什么
+## 独自接敌时损失偏高
 
-[24 局 v3 镜像赛](results/elite-v3-self.json)使用种子 6101–6124。为避免减员造成暴露时间偏差，只统计四车都存活时开始的决策步，包括首车阵亡的那一步。
+[24 局 v4 镜像赛](results/elite-v4-self.json)采用种子 10101–10124，红方 13 胜、蓝方 11 胜。只统计每步开始时四车均存活的阶段，包含首车阵亡当步。单车有几何威胁而队友没有时记为独自接敌，沿用 v4 的 335 厘米和高障碍判定。这不能直接表示队友能否支援，也不能确定伤害来自哪台车。
 
-| 指标 | 胜方 | 败方 |
-|---|---:|---:|
-| 机器人步数 | 2416 | 2416 |
-| 同时暴露在两条射线下 | 627 | 636 |
-| 发弹量 | 1340 | 1302 |
-| 损失 HP | 4000 | 5660 |
+胜方独自接敌 439 个机器人步，损失 2080 HP，平均每步 4.74 HP。败方 425 步损失 2640 HP，平均每步 6.21 HP。两组暴露时间接近，值得测试能否降低暴露期间的损失。
 
-败方发弹量仅少 38 发，却多掉了 1660 HP。几何暴露和发弹量都无法单独解释差距。检查引擎可见，它先瞄准，再移动，最后发弹。v3 仅外推目标位置，忽略了射手从瞄准到发射之间的位移，而且在过热不能发弹时依旧执行提前量转向。
+## 方案选择
 
-## 射击修正
+在 10101–10112 换边赛里，优先派队友支援的候选 10 胜 13 负 1 平。尝试在进入近距离前横移，得到 17 胜 7 负，其中 1 局超时。继续在 10113–10124 换边，仍为 17 胜 7 负。
 
-沿用 v3 选敌、绕行与避障。使用上一步位移、本步动作和加减速上限估计发射点，扣除射手的一步移动。按相邻观测估计目标速度，飞行步数减 0.4 步以缓和匀速外推，底盘修正限制在正负 9 度。已锁定指定目标时，如底盘与目标方向差超过 22 度则暂缓发射。过热时沿用原始朝向指令。预测没有模拟碰撞和敌方突然变向。
+v5 在目标距离小于 430 厘米、无遮挡且未执行脱困时，沿目标切线横移，并按距离差调整靠近或后退速度，目标距离为 350 厘米。按当前速度外推三步并向侧方偏移 45 厘米，若预估位置与墙、障碍或机器人冲突，就反向绕行。最后复用三步避障评分，关闭原有的近距离偏好。这个分支也覆盖原先的受压撤退机动。视线受阻、更远或脱困时仍走旧逻辑。没有调整引擎射程或伤害。
 
-开发时仅补偿位移等射击几何改动在 7101–7140 换边赛中为 42 胜 38 负。加入冷却处理、停火阈值和外推折扣后，6101–6124 换边赛为 29 胜 19 负。这些数据用于选方案。
+## 冻结策略后的验证
 
-## 独立换边赛
+[50 个新种子换边](results/elite-v5-final.json)共 100 局，v5 **74 胜 26 负**，红方 38 胜，蓝方 36 胜。26 个种子双胜、22 个各胜一局、2 个双负，无超时。对净胜负非零的 28 个种子做双侧精确符号检验，p 约 0.000003。
 
-[8101–8150 共 100 局](results/elite-v4-final.json)，v4 红方 28 胜、蓝方 24 胜，共 52 胜 48 负。10 个种子双胜、32 个各胜一局、8 个双负，尚无稳定压制 v3 的证据。
+首车阵亡前，v5 独自接敌 1542 步损失 7420 HP，v4 为 1642 步损失 12600 HP，平均每步分别为 4.81 和 7.67 HP。v5 在全场累计 1876 个脱困步，v4 为 1193 个，后续可复查边角停滞与主动定点是否混淆。
 
-首车阵亡前，v4 发弹 4113 发，对方损失 18220 HP。v3 发弹 4549 发，对方损失 17700 HP。按对方损失除以发弹量估算，分别为 4.43 和 3.89 HP/发。这个比值包含尚未命中的在途弹和其他伤害，不能当作命中率。
+同一历史前馈 PPO 权重、确定性 CPU 推理、完整比赛、每局清控制器，种子 2001–2100。Elite 从 [v4 的 77 胜](results/elite-v4-clean-2001-2100.json)到 [v5 的 78 胜](results/elite-v5-clean-2001-2100.json)，17 局由负转胜，16 局由胜转负。超时从 2 局增至 3 局，v5 超时种子为 2052、2058、2097。对 PPO 的提升没有明确证据。
 
-记录中 win 为红胜 1、蓝胜 -1、平 0。first 记录从零开始的首次阵亡步和同一步阵亡车号。opening、exposed、shots、opening_loss 分别统计首车阵亡前的机器人步、双线暴露步、发弹量和 HP 损失。turning 和 turn_loss 统计单步底盘转角超过 6 度的步数及同期损失。
+## 复现
 
-## 历史 PPO 对照
-
-同一历史前馈权重、确定性 CPU 推理、清理控制器、完整比赛，种子 2001–2100 分 20 批各 5 局。[对 v3](results/elite-v3-clean-2001-2100.json) 的 PPO 为 31 胜 68 负 1 平，[对 v4](results/elite-v4-clean-2001-2100.json) 为 23 胜 77 负。22 局由胜变负、13 局由负变胜、1 局由平变胜。本批数据支持继续测试，不能保证其他种子和模型有同样提升。
+下列命令在已安装依赖的 Linux 仓库根目录执行。规则对战记录的 win 按红方取 1、0、-1，分别代表胜、平、负。PPO 记录中红方为 PPO。isolated 和 isolated_loss 记录首车阵亡前的独自接敌步数及同期掉血，slow 和 slow_loss 记录该阶段单步位移小于 5 厘米的步数和掉血。
 
 ```bash
-python scripts/profile_elite.py --baseline v3 --mirror --seed 6101 --count 24 --output reproduction_runs/v3-self.json
-python scripts/profile_elite.py --baseline v3 --seed 8101 --count 50 --output reproduction_runs/v4-final.json
-python scripts/reproduce.py evaluate --opponent elite --device cpu --seed 2001 --episodes 100 --episode-steps 0 --reset-mode clean --output reproduction_runs/ppo-v4.json
+python scripts/profile_elite.py --baseline v4 --mirror --seed 10101 --count 24 --output reproduction_runs/v4-self.json
+python scripts/profile_elite.py --baseline v4 --seed 11101 --count 50 --output reproduction_runs/v5-final.json
+python scripts/reproduce.py evaluate --opponent elite --device cpu --seed 2001 --episodes 100 --episode-steps 0 --reset-mode clean --output reproduction_runs/ppo-v5.json
 ```

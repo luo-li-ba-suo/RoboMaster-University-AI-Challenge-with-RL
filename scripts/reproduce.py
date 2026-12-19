@@ -23,6 +23,7 @@ OPPONENTS = {
     'handcrafted': ['src.agents.handcrafted_enemy'],
     'retreat': ['src.agents.retreat_enemy'],
     'elite': ['src.agents.elite_enemy'],
+    'elite-v4': ['src.agents.elite_v4_enemy'],
     'elite-v3': ['src.agents.elite_v3_enemy'],
     'elite-v2': ['src.agents.elite_v2_enemy'],
     'elite-v1': ['src.agents.elite_v1_enemy'],

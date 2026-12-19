@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from robomaster2D.envs.src.agents.elite_enemy import My_Agent, EliteV2
+from robomaster2D.envs.src.agents.elite_v4_enemy import My_Agent, EliteV2
 
 
 class ShotTests(unittest.TestCase):
