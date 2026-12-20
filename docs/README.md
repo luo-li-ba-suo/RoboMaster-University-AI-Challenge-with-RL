@@ -4,7 +4,8 @@
 | --- | --- |
 | [环境与结果复现](reproduction.md) | WSL2 / RTX 5080 安装依赖、比赛长度、历史模型、LSTM 修复与 GPU 训练验证 |
 | [对手升级与观战](opponents.md) | 对手选择、训练入口、原生实时观战和 100 局对照 |
-| [Elite v9 变向瞄准](elite-opponent.md) | 对比近期预测误差、换边赛与 PPO 复测 |
+| [Elite v10 机动与预判](elite-opponent.md) | 变速横移、反向预测和跨版本验收 |
+| [Elite v9 变向瞄准](elite-v9.md) | 对比近期预测误差、换边赛与 PPO 复测 |
 | [Elite v8 单车残局](elite-v8.md) | 1v2 选敌、变向瞄准与相同残局对照 |
 | [Elite v7 双车协同](elite-v7.md) | 双车选敌、掩护走位与两组百局验收 |
 | [Elite v6 自对战复盘](elite-v6.md) | 脱困误判、换目标及换边验证 |

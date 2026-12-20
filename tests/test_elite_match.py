@@ -43,7 +43,18 @@ class EliteMatchTests(unittest.TestCase):
             summarize(games)
 
     def test_v9_replay(self):
-        for red, blue in (('elite_enemy', 'elite_v8_enemy'), ('elite_v8_enemy', 'elite_enemy')):
+        for red, blue in (('elite_v9_enemy', 'elite_v8_enemy'), ('elite_v8_enemy', 'elite_v9_enemy')):
             with self.subTest(red=red):
                 result = match(20101, red, blue)
                 self.assertEqual(result, match(20101, red, blue))
+
+    def test_v10_replay(self):
+        for red, blue in (('elite_enemy', 'elite_v9_enemy'), ('elite_v9_enemy', 'elite_enemy')):
+            with self.subTest(red=red):
+                result = match(22101, red, blue)
+                self.assertEqual(result, match(22101, red, blue))
+                for robot in result['stats']:
+                    self.assertLessEqual(robot['stop'], robot['slow'])
+                    self.assertLessEqual(robot['stop_loss'], robot['slow_loss'])
+                    self.assertLessEqual(robot['slow_escape'], robot['escape_open'])
+                    self.assertLessEqual(robot['slow_escape_loss'], robot['slow_loss'])

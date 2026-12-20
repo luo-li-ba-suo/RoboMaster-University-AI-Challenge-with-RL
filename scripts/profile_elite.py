@@ -25,7 +25,8 @@ def match(seed, red, blue):
         stats = [dict(alive=0, crossfire=0, split=0, escape=0, far=0,
                       opening=0, shots=0, turning=0, turn_loss=0, exposed=0, opening_loss=0,
                       escape_open=0, escape_loss=0, long_shots=0, close=0, close_loss=0,
-                      slow=0, slow_loss=0, isolated=0, isolated_loss=0,
+                      slow=0, slow_loss=0, stop=0, stop_loss=0,
+                      slow_escape=0, slow_escape_loss=0, isolated=0, isolated_loss=0,
                       loss=0, far_loss=0, cross_loss=0) for _ in robots]
         teamwork = [dict(steps=0, split=0, volleys=0, focused_volleys=0) for _ in range(2)]
         first = []
@@ -84,6 +85,12 @@ def match(seed, red, blue):
                     if offset @ offset < 25:
                         row['slow'] += 1
                         row['slow_loss'] += loss
+                        if action['mode'] == 'escape':
+                            row['slow_escape'] += 1
+                            row['slow_escape_loss'] += loss
+                        if offset @ offset < 1e-6:
+                            row['stop'] += 1
+                            row['stop_loss'] += loss
                     if action['threats'] and not decisions[i ^ 1]['threats']:
                         row['isolated'] += 1
                         row['isolated_loss'] += loss
@@ -130,12 +137,12 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8'], default='v2',
+    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9'], default='v2',
                         help='Mirror this version or compare it with its successor')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('count must be positive')
-    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_v7_enemy', 'elite_v8_enemy', 'elite_enemy']
+    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_v7_enemy', 'elite_v8_enemy', 'elite_v9_enemy', 'elite_enemy']
     index = versions.index('elite_' + args.baseline + '_enemy')
     old, new = versions[index:index + 2]
     sides = [(old, old)] if args.mirror else [(new, old), (old, new)]

@@ -1,0 +1,3019 @@
+{
+  "v9": {
+    "source_sha256": "bd84c9ab8b51def81f7ae37c2b5ec379a487869246f5dc62feff1292881cd8a6",
+    "episodes": [
+      {
+        "seed": 22501,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": 95.5,
+        "red_hp": [
+          0.0,
+          120.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22502,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 84,
+        "mean_robot_reward": -212.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22503,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": 303.0,
+        "red_hp": [
+          60.0,
+          100.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22504,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -276.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22505,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -121.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22506,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 111,
+        "mean_robot_reward": -221.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22507,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 132,
+        "mean_robot_reward": -230.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22508,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 104,
+        "mean_robot_reward": -231.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22509,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22510,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 179,
+        "mean_robot_reward": 48.5,
+        "red_hp": [
+          0.0,
+          20.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22511,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22512,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 3581,
+        "mean_robot_reward": 4.5,
+        "red_hp": [
+          200.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22513,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 134,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22514,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22515,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 73,
+        "mean_robot_reward": -7.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22516,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 90,
+        "mean_robot_reward": -217.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22517,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": -213.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22518,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 95,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22519,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -110.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22520,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 77,
+        "mean_robot_reward": -215.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22521,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 149,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22522,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -220.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22523,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22524,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 133,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22525,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 181,
+        "mean_robot_reward": -283.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22526,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 141,
+        "mean_robot_reward": -108.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22527,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -209.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22528,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 927,
+        "mean_robot_reward": -219.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22529,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 150,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22530,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 133,
+        "mean_robot_reward": -212.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22531,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 85,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22532,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 120,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22533,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 171,
+        "mean_robot_reward": -165.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22534,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 81,
+        "mean_robot_reward": -224.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22535,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22536,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 135,
+        "mean_robot_reward": 107.0,
+        "red_hp": [
+          120.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22537,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 173,
+        "mean_robot_reward": -170.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22538,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 118,
+        "mean_robot_reward": 97.0,
+        "red_hp": [
+          0.0,
+          140.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22539,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 114,
+        "mean_robot_reward": -105.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22540,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -228.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22541,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 65,
+        "mean_robot_reward": -213.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22542,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 213,
+        "mean_robot_reward": -144.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22543,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -169.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22544,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 80,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22545,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 140,
+        "mean_robot_reward": -106.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22546,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 186,
+        "mean_robot_reward": -216.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22547,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 60,
+        "mean_robot_reward": -208.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22548,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 84,
+        "mean_robot_reward": -211.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22549,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -218.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22550,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -214.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          60.0
+        ]
+      }
+    ]
+  },
+  "long": {
+    "source_sha256": "4104739f2e52bb8c7eeece9b4bd9dffa71b7e566a633342a2377f722317dde51",
+    "episodes": [
+      {
+        "seed": 22501,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": 95.5,
+        "red_hp": [
+          0.0,
+          120.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22502,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 84,
+        "mean_robot_reward": -212.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22503,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": 303.0,
+        "red_hp": [
+          60.0,
+          100.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22504,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -276.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22505,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -121.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22506,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 111,
+        "mean_robot_reward": -221.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22507,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 132,
+        "mean_robot_reward": -230.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22508,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 104,
+        "mean_robot_reward": -231.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22509,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22510,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 179,
+        "mean_robot_reward": 48.5,
+        "red_hp": [
+          0.0,
+          20.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22511,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22512,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 3581,
+        "mean_robot_reward": 4.5,
+        "red_hp": [
+          200.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22513,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 134,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22514,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22515,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 73,
+        "mean_robot_reward": -7.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22516,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 90,
+        "mean_robot_reward": -217.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22517,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": -213.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22518,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 95,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22519,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -110.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22520,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 77,
+        "mean_robot_reward": -215.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22521,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 149,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22522,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -220.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22523,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22524,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 133,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22525,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 181,
+        "mean_robot_reward": -283.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22526,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": 299.0,
+        "red_hp": [
+          40.0,
+          40.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22527,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -209.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22528,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -107.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22529,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 150,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22530,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 150,
+        "mean_robot_reward": -217.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22531,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 85,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22532,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 120,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22533,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 171,
+        "mean_robot_reward": -165.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22534,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 81,
+        "mean_robot_reward": -224.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22535,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22536,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 125,
+        "mean_robot_reward": 108.0,
+        "red_hp": [
+          140.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22537,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 173,
+        "mean_robot_reward": -170.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22538,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 118,
+        "mean_robot_reward": 97.0,
+        "red_hp": [
+          0.0,
+          140.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22539,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 114,
+        "mean_robot_reward": -105.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22540,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -228.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22541,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 65,
+        "mean_robot_reward": -213.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22542,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 213,
+        "mean_robot_reward": -144.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22543,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -169.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22544,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 80,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22545,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 3581,
+        "mean_robot_reward": 0.5,
+        "red_hp": [
+          80.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22546,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 186,
+        "mean_robot_reward": -216.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22547,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 60,
+        "mean_robot_reward": -208.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22548,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 99,
+        "mean_robot_reward": -215.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22549,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -218.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22550,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -214.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          60.0
+        ]
+      }
+    ]
+  },
+  "solo": {
+    "source_sha256": "c1576ebd7ee110069cc1b9d06c6cf5ef4095663c0869fb2a58d628983cf964b5",
+    "episodes": [
+      {
+        "seed": 22501,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": 95.5,
+        "red_hp": [
+          0.0,
+          120.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22502,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 84,
+        "mean_robot_reward": -212.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22503,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": 303.0,
+        "red_hp": [
+          60.0,
+          100.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22504,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -276.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22505,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -121.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22506,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 111,
+        "mean_robot_reward": -221.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22507,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 132,
+        "mean_robot_reward": -230.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22508,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 104,
+        "mean_robot_reward": -231.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22509,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22510,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 179,
+        "mean_robot_reward": 48.5,
+        "red_hp": [
+          0.0,
+          20.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22511,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          180.0
+        ]
+      },
+      {
+        "seed": 22512,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 3581,
+        "mean_robot_reward": 4.5,
+        "red_hp": [
+          200.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22513,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 134,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22514,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22515,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 73,
+        "mean_robot_reward": -7.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22516,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 90,
+        "mean_robot_reward": -217.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22517,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 88,
+        "mean_robot_reward": -213.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22518,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 95,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22519,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -110.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22520,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 77,
+        "mean_robot_reward": -215.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22521,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 149,
+        "mean_robot_reward": -220.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22522,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 107,
+        "mean_robot_reward": -220.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          160.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22523,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -215.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22524,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 133,
+        "mean_robot_reward": -217.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22525,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 181,
+        "mean_robot_reward": -283.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22526,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 141,
+        "mean_robot_reward": -108.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22527,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 109,
+        "mean_robot_reward": -209.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          80.0
+        ]
+      },
+      {
+        "seed": 22528,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 927,
+        "mean_robot_reward": -219.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22529,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 150,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          180.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22530,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 150,
+        "mean_robot_reward": -217.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          140.0
+        ]
+      },
+      {
+        "seed": 22531,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 85,
+        "mean_robot_reward": -219.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          200.0
+        ]
+      },
+      {
+        "seed": 22532,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 120,
+        "mean_robot_reward": -231.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22533,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 171,
+        "mean_robot_reward": -165.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22534,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 81,
+        "mean_robot_reward": -224.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          160.0
+        ]
+      },
+      {
+        "seed": 22535,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 92,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22536,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 135,
+        "mean_robot_reward": 107.0,
+        "red_hp": [
+          120.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22537,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 173,
+        "mean_robot_reward": -170.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22538,
+        "win": 1,
+        "loss": 0,
+        "draw": 0,
+        "steps": 118,
+        "mean_robot_reward": 97.0,
+        "red_hp": [
+          0.0,
+          140.0
+        ],
+        "blue_hp": [
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22539,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 114,
+        "mean_robot_reward": -105.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          0.0
+        ]
+      },
+      {
+        "seed": 22540,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 97,
+        "mean_robot_reward": -228.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22541,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 65,
+        "mean_robot_reward": -213.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          100.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22542,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 213,
+        "mean_robot_reward": -144.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22543,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 103,
+        "mean_robot_reward": -169.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "seed": 22544,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 80,
+        "mean_robot_reward": -214.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          120.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22545,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 140,
+        "mean_robot_reward": -106.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          0.0,
+          40.0
+        ]
+      },
+      {
+        "seed": 22546,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 186,
+        "mean_robot_reward": -216.5,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          60.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22547,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 60,
+        "mean_robot_reward": -208.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          40.0,
+          20.0
+        ]
+      },
+      {
+        "seed": 22548,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 99,
+        "mean_robot_reward": -215.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          80.0,
+          100.0
+        ]
+      },
+      {
+        "seed": 22549,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 87,
+        "mean_robot_reward": -218.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          140.0,
+          60.0
+        ]
+      },
+      {
+        "seed": 22550,
+        "win": 0,
+        "loss": 1,
+        "draw": 0,
+        "steps": 123,
+        "mean_robot_reward": -214.0,
+        "red_hp": [
+          0.0,
+          0.0
+        ],
+        "blue_hp": [
+          20.0,
+          60.0
+        ]
+      }
+    ]
+  },
+  "long_vs_v9": [
+    {
+      "seed": 22101,
+      "side": "red",
+      "result": 1,
+      "steps": 46
+    },
+    {
+      "seed": 22101,
+      "side": "blue",
+      "result": 1,
+      "steps": 83
+    },
+    {
+      "seed": 22102,
+      "side": "red",
+      "result": 1,
+      "steps": 88
+    },
+    {
+      "seed": 22102,
+      "side": "blue",
+      "result": 1,
+      "steps": 98
+    },
+    {
+      "seed": 22103,
+      "side": "red",
+      "result": -1,
+      "steps": 85
+    },
+    {
+      "seed": 22103,
+      "side": "blue",
+      "result": 1,
+      "steps": 61
+    },
+    {
+      "seed": 22104,
+      "side": "red",
+      "result": 1,
+      "steps": 63
+    },
+    {
+      "seed": 22104,
+      "side": "blue",
+      "result": 1,
+      "steps": 64
+    },
+    {
+      "seed": 22105,
+      "side": "red",
+      "result": -1,
+      "steps": 137
+    },
+    {
+      "seed": 22105,
+      "side": "blue",
+      "result": 1,
+      "steps": 72
+    },
+    {
+      "seed": 22106,
+      "side": "red",
+      "result": 1,
+      "steps": 194
+    },
+    {
+      "seed": 22106,
+      "side": "blue",
+      "result": 1,
+      "steps": 77
+    },
+    {
+      "seed": 22107,
+      "side": "red",
+      "result": 1,
+      "steps": 146
+    },
+    {
+      "seed": 22107,
+      "side": "blue",
+      "result": -1,
+      "steps": 151
+    },
+    {
+      "seed": 22108,
+      "side": "red",
+      "result": 1,
+      "steps": 45
+    },
+    {
+      "seed": 22108,
+      "side": "blue",
+      "result": 1,
+      "steps": 85
+    },
+    {
+      "seed": 22109,
+      "side": "red",
+      "result": 1,
+      "steps": 101
+    },
+    {
+      "seed": 22109,
+      "side": "blue",
+      "result": -1,
+      "steps": 101
+    },
+    {
+      "seed": 22110,
+      "side": "red",
+      "result": 1,
+      "steps": 69
+    },
+    {
+      "seed": 22110,
+      "side": "blue",
+      "result": -1,
+      "steps": 115
+    },
+    {
+      "seed": 22111,
+      "side": "red",
+      "result": 1,
+      "steps": 71
+    },
+    {
+      "seed": 22111,
+      "side": "blue",
+      "result": 1,
+      "steps": 93
+    },
+    {
+      "seed": 22112,
+      "side": "red",
+      "result": 1,
+      "steps": 75
+    },
+    {
+      "seed": 22112,
+      "side": "blue",
+      "result": -1,
+      "steps": 85
+    },
+    {
+      "seed": 22113,
+      "side": "red",
+      "result": 1,
+      "steps": 83
+    },
+    {
+      "seed": 22113,
+      "side": "blue",
+      "result": 1,
+      "steps": 83
+    },
+    {
+      "seed": 22114,
+      "side": "red",
+      "result": 1,
+      "steps": 71
+    },
+    {
+      "seed": 22114,
+      "side": "blue",
+      "result": -1,
+      "steps": 134
+    },
+    {
+      "seed": 22115,
+      "side": "red",
+      "result": -1,
+      "steps": 89
+    },
+    {
+      "seed": 22115,
+      "side": "blue",
+      "result": -1,
+      "steps": 77
+    },
+    {
+      "seed": 22116,
+      "side": "red",
+      "result": 1,
+      "steps": 108
+    },
+    {
+      "seed": 22116,
+      "side": "blue",
+      "result": -1,
+      "steps": 81
+    },
+    {
+      "seed": 22117,
+      "side": "red",
+      "result": 1,
+      "steps": 114
+    },
+    {
+      "seed": 22117,
+      "side": "blue",
+      "result": 1,
+      "steps": 97
+    },
+    {
+      "seed": 22118,
+      "side": "red",
+      "result": 1,
+      "steps": 41
+    },
+    {
+      "seed": 22118,
+      "side": "blue",
+      "result": -1,
+      "steps": 41
+    },
+    {
+      "seed": 22119,
+      "side": "red",
+      "result": 1,
+      "steps": 94
+    },
+    {
+      "seed": 22119,
+      "side": "blue",
+      "result": -1,
+      "steps": 100
+    },
+    {
+      "seed": 22120,
+      "side": "red",
+      "result": 1,
+      "steps": 107
+    },
+    {
+      "seed": 22120,
+      "side": "blue",
+      "result": -1,
+      "steps": 155
+    },
+    {
+      "seed": 22121,
+      "side": "red",
+      "result": -1,
+      "steps": 87
+    },
+    {
+      "seed": 22121,
+      "side": "blue",
+      "result": 1,
+      "steps": 79
+    },
+    {
+      "seed": 22122,
+      "side": "red",
+      "result": 1,
+      "steps": 35
+    },
+    {
+      "seed": 22122,
+      "side": "blue",
+      "result": -1,
+      "steps": 50
+    },
+    {
+      "seed": 22123,
+      "side": "red",
+      "result": -1,
+      "steps": 99
+    },
+    {
+      "seed": 22123,
+      "side": "blue",
+      "result": 1,
+      "steps": 103
+    },
+    {
+      "seed": 22124,
+      "side": "red",
+      "result": 1,
+      "steps": 88
+    },
+    {
+      "seed": 22124,
+      "side": "blue",
+      "result": -1,
+      "steps": 125
+    },
+    {
+      "seed": 22125,
+      "side": "red",
+      "result": 1,
+      "steps": 87
+    },
+    {
+      "seed": 22125,
+      "side": "blue",
+      "result": 1,
+      "steps": 85
+    },
+    {
+      "seed": 22126,
+      "side": "red",
+      "result": 1,
+      "steps": 87
+    },
+    {
+      "seed": 22126,
+      "side": "blue",
+      "result": 1,
+      "steps": 95
+    },
+    {
+      "seed": 22127,
+      "side": "red",
+      "result": 1,
+      "steps": 57
+    },
+    {
+      "seed": 22127,
+      "side": "blue",
+      "result": -1,
+      "steps": 137
+    },
+    {
+      "seed": 22128,
+      "side": "red",
+      "result": 1,
+      "steps": 60
+    },
+    {
+      "seed": 22128,
+      "side": "blue",
+      "result": -1,
+      "steps": 82
+    },
+    {
+      "seed": 22129,
+      "side": "red",
+      "result": -1,
+      "steps": 81
+    },
+    {
+      "seed": 22129,
+      "side": "blue",
+      "result": 1,
+      "steps": 77
+    },
+    {
+      "seed": 22130,
+      "side": "red",
+      "result": 1,
+      "steps": 682
+    },
+    {
+      "seed": 22130,
+      "side": "blue",
+      "result": -1,
+      "steps": 104
+    },
+    {
+      "seed": 22131,
+      "side": "red",
+      "result": 1,
+      "steps": 63
+    },
+    {
+      "seed": 22131,
+      "side": "blue",
+      "result": 1,
+      "steps": 41
+    },
+    {
+      "seed": 22132,
+      "side": "red",
+      "result": -1,
+      "steps": 103
+    },
+    {
+      "seed": 22132,
+      "side": "blue",
+      "result": 1,
+      "steps": 93
+    },
+    {
+      "seed": 22133,
+      "side": "red",
+      "result": -1,
+      "steps": 65
+    },
+    {
+      "seed": 22133,
+      "side": "blue",
+      "result": 1,
+      "steps": 70
+    },
+    {
+      "seed": 22134,
+      "side": "red",
+      "result": 1,
+      "steps": 85
+    },
+    {
+      "seed": 22134,
+      "side": "blue",
+      "result": 1,
+      "steps": 115
+    },
+    {
+      "seed": 22135,
+      "side": "red",
+      "result": 1,
+      "steps": 87
+    },
+    {
+      "seed": 22135,
+      "side": "blue",
+      "result": -1,
+      "steps": 92
+    },
+    {
+      "seed": 22136,
+      "side": "red",
+      "result": -1,
+      "steps": 88
+    },
+    {
+      "seed": 22136,
+      "side": "blue",
+      "result": 1,
+      "steps": 96
+    },
+    {
+      "seed": 22137,
+      "side": "red",
+      "result": 1,
+      "steps": 75
+    },
+    {
+      "seed": 22137,
+      "side": "blue",
+      "result": -1,
+      "steps": 90
+    },
+    {
+      "seed": 22138,
+      "side": "red",
+      "result": 1,
+      "steps": 85
+    },
+    {
+      "seed": 22138,
+      "side": "blue",
+      "result": -1,
+      "steps": 62
+    },
+    {
+      "seed": 22139,
+      "side": "red",
+      "result": -1,
+      "steps": 53
+    },
+    {
+      "seed": 22139,
+      "side": "blue",
+      "result": 1,
+      "steps": 53
+    },
+    {
+      "seed": 22140,
+      "side": "red",
+      "result": 1,
+      "steps": 121
+    },
+    {
+      "seed": 22140,
+      "side": "blue",
+      "result": -1,
+      "steps": 111
+    },
+    {
+      "seed": 22141,
+      "side": "red",
+      "result": -1,
+      "steps": 109
+    },
+    {
+      "seed": 22141,
+      "side": "blue",
+      "result": 1,
+      "steps": 94
+    },
+    {
+      "seed": 22142,
+      "side": "red",
+      "result": 1,
+      "steps": 61
+    },
+    {
+      "seed": 22142,
+      "side": "blue",
+      "result": 1,
+      "steps": 69
+    },
+    {
+      "seed": 22143,
+      "side": "red",
+      "result": 1,
+      "steps": 89
+    },
+    {
+      "seed": 22143,
+      "side": "blue",
+      "result": -1,
+      "steps": 105
+    },
+    {
+      "seed": 22144,
+      "side": "red",
+      "result": 1,
+      "steps": 105
+    },
+    {
+      "seed": 22144,
+      "side": "blue",
+      "result": -1,
+      "steps": 90
+    },
+    {
+      "seed": 22145,
+      "side": "red",
+      "result": 1,
+      "steps": 49
+    },
+    {
+      "seed": 22145,
+      "side": "blue",
+      "result": 1,
+      "steps": 83
+    },
+    {
+      "seed": 22146,
+      "side": "red",
+      "result": 1,
+      "steps": 79
+    },
+    {
+      "seed": 22146,
+      "side": "blue",
+      "result": -1,
+      "steps": 93
+    },
+    {
+      "seed": 22147,
+      "side": "red",
+      "result": -1,
+      "steps": 123
+    },
+    {
+      "seed": 22147,
+      "side": "blue",
+      "result": -1,
+      "steps": 121
+    },
+    {
+      "seed": 22148,
+      "side": "red",
+      "result": 1,
+      "steps": 75
+    },
+    {
+      "seed": 22148,
+      "side": "blue",
+      "result": -1,
+      "steps": 116
+    },
+    {
+      "seed": 22149,
+      "side": "red",
+      "result": 1,
+      "steps": 101
+    },
+    {
+      "seed": 22149,
+      "side": "blue",
+      "result": 1,
+      "steps": 85
+    },
+    {
+      "seed": 22150,
+      "side": "red",
+      "result": 1,
+      "steps": 87
+    },
+    {
+      "seed": 22150,
+      "side": "blue",
+      "result": 1,
+      "steps": 103
+    }
+  ]
+}

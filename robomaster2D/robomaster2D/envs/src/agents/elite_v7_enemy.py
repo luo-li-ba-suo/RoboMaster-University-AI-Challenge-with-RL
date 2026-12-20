@@ -34,6 +34,10 @@ class My_Agent(EliteV6):
             return partner_target
         return target
 
+    def _strafe_sign(self, robot_id, target_id):
+        # Offset reversals so the pair does not stop strafing at the same time.
+        return 1 if (self.frame + 2 * (robot_id % 2)) % 8 < 4 else -1
+
     def _choose_motion(self, state, robot_id, target_id, velocity, desired, mode, threats):
         robot = state.robots[robot_id]
         target = state.robots[target_id]
@@ -48,8 +52,7 @@ class My_Agent(EliteV6):
             if (friend is not None and state.robots[friend].hp > 0
                     and self._lane(state, friend, target_id)):
                 radius = 385 if robot.hp < state.robots[friend].hp else 325
-            # Offset reversals so the pair does not stop strafing at the same time.
-            sign = 1 if (self.frame + 2 * (robot_id % 2)) % 8 < 4 else -1
+            sign = self._strafe_sign(robot_id, target_id)
             desired = np.clip((distance - radius) / 35, -1, 1) * 10 * unit + 11 * sign * tangent
             # Use the collision planner without its default 240 cm combat preference.
             return EliteV2._choose_motion(self, state, robot_id, target_id, velocity, desired,
