@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 
 from robomaster2D.envs.options import Parameters
-from robomaster2D.envs.src.agents.elite_enemy import My_Agent, EliteV5
+from robomaster2D.envs.src.agents.elite_v6_enemy import My_Agent, EliteV5
 
 
 class EliteV6Tests(unittest.TestCase):

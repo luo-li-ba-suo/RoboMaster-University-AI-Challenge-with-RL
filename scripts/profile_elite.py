@@ -27,11 +27,22 @@ def match(seed, red, blue):
                       escape_open=0, escape_loss=0, long_shots=0, close=0, close_loss=0,
                       slow=0, slow_loss=0, isolated=0, isolated_loss=0,
                       loss=0, far_loss=0, cross_loss=0) for _ in robots]
+        teamwork = [dict(steps=0, split=0, volleys=0, focused_volleys=0) for _ in range(2)]
         first = []
         for t in range(int(p.episode_time * p.frame_num_one_second / p.frame_num_one_step) + 2):
             hp = [r.hp for r in robots]
             before = [(r.angle, r.bullet, r.center.copy()) for r in robots]
             _, _, done, info = env.step([None] * 4)
+            if all(h > 0 for h in hp):
+                for side, agent in enumerate(sim.agents):
+                    a, b = agent.robot_ids
+                    team = teamwork[side]
+                    same = agent.last_decisions[a]['target'] == agent.last_decisions[b]['target']
+                    team['steps'] += 1
+                    team['split'] += int(not same)
+                    if before[a][1] > robots[a].bullet and before[b][1] > robots[b].bullet:
+                        team['volleys'] += 1
+                        team['focused_volleys'] += int(same)
             for i, robot in enumerate(robots):
                 if hp[i] <= 0:
                     continue
@@ -83,7 +94,7 @@ def match(seed, red, blue):
                     row['split'] += 1
             if done:
                 return dict(seed=seed, red=red, blue=blue, steps=t + 1,
-                            win=int(info['win']) - int(info['fail']), first=first, stats=stats)
+                            win=int(info['win']) - int(info['fail']), first=first, stats=stats, teamwork=teamwork)
         raise RuntimeError(f'Game did not terminate for seed {seed}')
     finally:
         env.close()
@@ -95,12 +106,12 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5'], default='v2',
+    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6'], default='v2',
                         help='Mirror this version or compare it with its successor')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('count must be positive')
-    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_enemy']
+    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_enemy']
     index = versions.index('elite_' + args.baseline + '_enemy')
     old, new = versions[index:index + 2]
     sides = [(old, old)] if args.mirror else [(new, old), (old, new)]

@@ -63,7 +63,9 @@ https://m.bilibili.com/video/BV1Xe411N7rC
 
 完整文档见 [docs 索引](docs/README.md)，包含 [Elite 决策流程](docs/elite-opponent.md)和[失败复盘](docs/elite-failure-analysis.md)。
 
-[Elite v6](docs/elite-opponent.md) 对 v5 取得 65 胜 35 负，对历史 PPO 仍为 78 胜 22 负。
+[Elite v7](docs/elite-opponent.md) 在双车都能接敌时按血量分工。换边对 v6 取得 63 胜 37 负，对历史 PPO 取得 82 胜 17 负 1 平。
+
+[Elite v6](docs/elite-v6.md) 对 v5 取得 65 胜 35 负，对历史 PPO 仍为 78 胜 22 负。
 
 [Elite v5](docs/elite-v5.md) 对 v4 取得 74 胜 26 负，对历史 PPO 取得 78 胜 22 负。
 
