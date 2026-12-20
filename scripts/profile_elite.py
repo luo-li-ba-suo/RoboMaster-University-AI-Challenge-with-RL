@@ -29,10 +29,33 @@ def match(seed, red, blue):
                       loss=0, far_loss=0, cross_loss=0) for _ in robots]
         teamwork = [dict(steps=0, split=0, volleys=0, focused_volleys=0) for _ in range(2)]
         first = []
+        solo = None
         for t in range(int(p.episode_time * p.frame_num_one_second / p.frame_num_one_step) + 2):
             hp = [r.hp for r in robots]
             before = [(r.angle, r.bullet, r.center.copy()) for r in robots]
             _, _, done, info = env.step([None] * 4)
+            if sum(h > 0 for h in hp) == 3:
+                # In a standard 2v2 there is exactly one lone survivor.
+                i = next(k for k in range(4) if hp[k] > 0 and hp[k ^ 1] <= 0)
+                agent = sim.agents[i // 2]
+                if solo is None:
+                    solo = dict(robot=i, start=t, hp=list(map(int, hp)), steps=0, shots=0,
+                                losses=[0, 0, 0], exposure=[0, 0, 0], switches=0, escape=0)
+                    previous_target = None
+                origin = before[i][2]
+                lanes = sum(int((before[j][2] - origin) @ (before[j][2] - origin) <= 400 ** 2
+                                and agent._clear_line(sim.state, origin, before[j][2]))
+                            for j in agent.enemy_ids)
+                decision = agent.last_decisions[i]
+                solo['steps'] += 1
+                solo['shots'] += int(before[i][1] - robots[i].bullet)
+                solo['losses'][lanes] += int(hp[i] - robots[i].hp)
+                solo['exposure'][lanes] += 1
+                solo['escape'] += int(decision['mode'] == 'escape')
+                solo['switches'] += int(previous_target is not None and decision['target'] != previous_target)
+                previous_target = decision['target']
+                if done or sum(r.hp > 0 for r in robots) != 3:
+                    solo['end_hp'] = [int(r.hp) for r in robots]
             if all(h > 0 for h in hp):
                 for side, agent in enumerate(sim.agents):
                     a, b = agent.robot_ids
@@ -94,7 +117,8 @@ def match(seed, red, blue):
                     row['split'] += 1
             if done:
                 return dict(seed=seed, red=red, blue=blue, steps=t + 1,
-                            win=int(info['win']) - int(info['fail']), first=first, stats=stats, teamwork=teamwork)
+                            win=int(info['win']) - int(info['fail']), first=first, stats=stats,
+                            teamwork=teamwork, solo=solo)
         raise RuntimeError(f'Game did not terminate for seed {seed}')
     finally:
         env.close()
@@ -106,12 +130,12 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6'], default='v2',
+    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6', 'v7'], default='v2',
                         help='Mirror this version or compare it with its successor')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('count must be positive')
-    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_enemy']
+    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_v7_enemy', 'elite_enemy']
     index = versions.index('elite_' + args.baseline + '_enemy')
     old, new = versions[index:index + 2]
     sides = [(old, old)] if args.mirror else [(new, old), (old, new)]

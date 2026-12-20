@@ -10,6 +10,9 @@ class My_Agent(EliteV3):
         super().__init__(_id, options)
         self.name = 'elite_v4_enemy'
 
+    def _lead_velocity(self, target_id, velocity):
+        return velocity
+
     def decode_actions(self, game_state, actions=None):
         previous = self.previous.copy()
         enemies = self.enemy_positions
@@ -32,7 +35,7 @@ class My_Agent(EliteV3):
             speed = robot.center - previous.get(i, robot.center)
             motion = self._advance_velocity(speed.astype(float), (order.x, order.y),
                                             robot.speed_acceleration, robot.drag_acceleration, robot.speed_max)
-            velocity = target - enemies.get(target_id, target)
+            velocity = self._lead_velocity(target_id, target - enemies.get(target_id, target))
             # Auto-aim precedes movement. The shooter moves once before launch,
             # while the target moves on every tick up to impact.
             flight = max(1, np.ceil((np.linalg.norm(delta) - 25) / robot.bullet_speed))

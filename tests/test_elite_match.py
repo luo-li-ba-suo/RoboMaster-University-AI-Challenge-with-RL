@@ -1,14 +1,24 @@
 import unittest
 
 from scripts.profile_elite import match
+from scripts.summarize_solo import summarize
 
 
 class EliteMatchTests(unittest.TestCase):
     def test_paired_replay(self):
-        for red, blue in (('elite_enemy', 'elite_v6_enemy'), ('elite_v6_enemy', 'elite_enemy')):
+        entries = []
+        games = []
+        for red, blue in (('elite_enemy', 'elite_v7_enemy'), ('elite_v7_enemy', 'elite_enemy')):
             with self.subTest(red=red):
-                result = match(16101, red, blue)
-                self.assertEqual(result, match(16101, red, blue))
+                result = match(18101, red, blue)
+                self.assertEqual(result, match(18101, red, blue))
+                games.append(result)
+                solo = result['solo']
+                self.assertEqual(solo['start'], result['first'][0] + 1)
+                self.assertEqual(sum(solo['exposure']), solo['steps'])
+                i = solo['robot']
+                self.assertEqual(sum(solo['losses']), solo['hp'][i] - solo['end_hp'][i])
+                entries.append((i, solo['start'], solo['hp'], result['teamwork']))
                 self.assertEqual(len(result['stats']), 4)
                 self.assertEqual(len(result['teamwork']), 2)
                 for team in result['teamwork']:
@@ -24,3 +34,10 @@ class EliteMatchTests(unittest.TestCase):
                     self.assertLessEqual(robot['opening_loss'], robot['loss'])
                     self.assertLessEqual(robot['crossfire'] + robot['far'], robot['alive'])
                     self.assertLessEqual(robot['cross_loss'] + robot['far_loss'], robot['loss'])
+        self.assertEqual(entries[0], entries[1])
+        totals = summarize(games)['teams']
+        self.assertEqual(set(totals), {'elite_enemy', 'elite_v7_enemy'})
+        self.assertTrue(all(stats['games'] == 1 for stats in totals.values()))
+        games[0]['solo']['hp'][0] += 20
+        with self.assertRaisesRegex(ValueError, 'Different 1v2 entries'):
+            summarize(games)
