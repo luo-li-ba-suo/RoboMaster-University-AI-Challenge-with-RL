@@ -1,44 +1,41 @@
-"""Elite v8 adjusts target selection and shot lead after a 1v2 begins."""
+"""Elite v9 tracks enemy motion before either side loses a robot."""
 from collections import deque
 
 import numpy as np
 
-from robomaster2D.envs.src.agents.elite_v7_enemy import My_Agent as EliteV7
+from robomaster2D.envs.src.agents.elite_v8_enemy import My_Agent as EliteV8
 
 
-class My_Agent(EliteV7):
+class My_Agent(EliteV8):
     def __init__(self, _id, options):
         super().__init__(_id, options)
         self.name = 'elite_enemy'
 
     def reset(self):
         super().reset()
-        self.solo_tracks = {}
+        self.tracks = {j: deque(maxlen=13) for j in self.enemy_ids}
 
-    def _outnumbered(self, state, robot_id):
-        friend = state.robots[robot_id].friend
-        return (friend is not None and state.robots[friend].hp <= 0
-                and sum(state.robots[j].hp > 0 for j in self.enemy_ids) == 2)
-
-    def _target(self, state, robot_id, enemies):
-        solo = self._outnumbered(state, robot_id)
-        if solo or self.solo_tracks:
-            # Keep tracking through the resulting duel, never across resets.
-            for j in enemies:
-                track = self.solo_tracks.setdefault(j, deque(maxlen=3))
-                track.append(state.robots[j].center.copy())
-        if solo:
-            available = [j for j in enemies if self._lane(state, robot_id, j)]
-            if available:
-                lock = state.robots[robot_id].aimed_enemy
-                return min(available, key=lambda j: state.robots[j].hp - 40 * (lock == j))
-        return super()._target(state, robot_id, enemies)
+    def decode_actions(self, game_state, actions=None):
+        # Sample once per team step, even if both robots select the same target.
+        for j, track in self.tracks.items():
+            track.append(game_state.robots[j].center.copy())
+        return super().decode_actions(game_state, actions)
 
     def _lead_velocity(self, target_id, velocity):
-        track = self.solo_tracks.get(target_id)
-        if not track or len(track) < 3:
-            return velocity
-        # A strafing target often brakes near peak speed. Avoid extrapolating
-        # that component across the entire flight. Otherwise follow the turn.
-        acceleration = velocity - (track[1] - track[0])
-        return np.where(np.abs(velocity) > 7, 0, velocity + 1.8 * acceleration)
+        track = self.tracks[target_id]
+        if self.solo_tracks or len(track) < 9:
+            return super()._lead_velocity(target_id, velocity)
+        positions = np.asarray(track)
+        speeds = np.diff(positions, axis=0)
+        acceleration = np.diff(speeds, axis=0)
+        turning = np.where(np.abs(speeds[1:]) > 7, 0, speeds[1:] + 1.8 * acceleration)
+
+        # Compare completed three-step forecasts on each axis. At a typical
+        # 350 cm engagement the existing lead calculation uses 2.6 steps.
+        actual = positions[5:] - positions[2:-3]
+        linear_error = np.abs(actual - 2.6 * speeds[1:-3])
+        turn_error = np.abs(actual - 2.6 * turning[:-3])
+        # Require repeated, substantial improvements before switching models.
+        better = np.sum(linear_error - turn_error > 6, axis=0)
+        worse = np.sum(turn_error - linear_error > 6, axis=0)
+        return np.where(better - worse >= 4, turning[-1], velocity)

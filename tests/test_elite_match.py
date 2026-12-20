@@ -8,7 +8,7 @@ class EliteMatchTests(unittest.TestCase):
     def test_paired_replay(self):
         entries = []
         games = []
-        for red, blue in (('elite_enemy', 'elite_v7_enemy'), ('elite_v7_enemy', 'elite_enemy')):
+        for red, blue in (('elite_v8_enemy', 'elite_v7_enemy'), ('elite_v7_enemy', 'elite_v8_enemy')):
             with self.subTest(red=red):
                 result = match(18101, red, blue)
                 self.assertEqual(result, match(18101, red, blue))
@@ -36,8 +36,14 @@ class EliteMatchTests(unittest.TestCase):
                     self.assertLessEqual(robot['cross_loss'] + robot['far_loss'], robot['loss'])
         self.assertEqual(entries[0], entries[1])
         totals = summarize(games)['teams']
-        self.assertEqual(set(totals), {'elite_enemy', 'elite_v7_enemy'})
+        self.assertEqual(set(totals), {'elite_v8_enemy', 'elite_v7_enemy'})
         self.assertTrue(all(stats['games'] == 1 for stats in totals.values()))
         games[0]['solo']['hp'][0] += 20
         with self.assertRaisesRegex(ValueError, 'Different 1v2 entries'):
             summarize(games)
+
+    def test_v9_replay(self):
+        for red, blue in (('elite_enemy', 'elite_v8_enemy'), ('elite_v8_enemy', 'elite_enemy')):
+            with self.subTest(red=red):
+                result = match(20101, red, blue)
+                self.assertEqual(result, match(20101, red, blue))

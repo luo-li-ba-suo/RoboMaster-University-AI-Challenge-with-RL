@@ -130,12 +130,12 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, required=True)
     parser.add_argument('--count', type=int, required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6', 'v7'], default='v2',
+    parser.add_argument('--baseline', choices=['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8'], default='v2',
                         help='Mirror this version or compare it with its successor')
     args = parser.parse_args()
     if args.count < 1:
         parser.error('count must be positive')
-    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_v7_enemy', 'elite_enemy']
+    versions = ['elite_v2_enemy', 'elite_v3_enemy', 'elite_v4_enemy', 'elite_v5_enemy', 'elite_v6_enemy', 'elite_v7_enemy', 'elite_v8_enemy', 'elite_enemy']
     index = versions.index('elite_' + args.baseline + '_enemy')
     old, new = versions[index:index + 2]
     sides = [(old, old)] if args.mirror else [(new, old), (old, new)]

@@ -63,7 +63,9 @@ https://m.bilibili.com/video/BV1Xe411N7rC
 
 完整文档见 [docs 索引](docs/README.md)，包含 [Elite 决策流程](docs/elite-opponent.md)和[失败复盘](docs/elite-failure-analysis.md)。
 
-[Elite v8](docs/elite-opponent.md) 在 50 个配对 1v2 残局中翻盘 25 次，v7 翻盘 5 次。完整换边赛对 v7 取得 70 胜 30 负，对历史 PPO 取得 84 胜 14 负 2 平。
+[Elite v9](docs/elite-opponent.md) 根据近期预测误差修正瞄准。换边对 v8 取得 79 胜 21 负，对历史 PPO 固定回归集取得 92 胜 8 负。
+
+[Elite v8](docs/elite-v8.md) 在 50 个配对 1v2 残局中翻盘 25 次，v7 翻盘 5 次。完整换边赛对 v7 取得 70 胜 30 负，对历史 PPO 取得 84 胜 14 负 2 平。
 
 [Elite v7](docs/elite-v7.md) 在双车都能接敌时按血量分工。换边对 v6 取得 63 胜 37 负，对历史 PPO 取得 82 胜 17 负 1 平。
 
