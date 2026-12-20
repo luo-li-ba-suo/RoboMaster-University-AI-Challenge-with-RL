@@ -1,3 +1,5 @@
 .idea
 /results/
 /robomaster2D/RMUA_simulator_gym.egg-info/
+
+/outputs/rl-arena/renderer/

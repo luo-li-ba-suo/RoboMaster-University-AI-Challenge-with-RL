@@ -1,0 +1,54 @@
+[
+  {
+    "name": "ppo-handcrafted-30008",
+    "recorded_equals_clean_equals_original": true,
+    "seed": 30008,
+    "win": 1,
+    "loss": 0,
+    "draw": 0,
+    "steps": 83,
+    "initial_state_sha256": "6d2d9df804aeebf95f928c419c522be287cf3a40c21f9985a1e011c14ef856c9",
+    "mean_robot_reward": -509.0,
+    "shots": 136,
+    "same_tick_hits": 28
+  },
+  {
+    "name": "ppo-handcrafted-30003",
+    "recorded_equals_clean_equals_original": true,
+    "seed": 30003,
+    "win": 0,
+    "loss": 1,
+    "draw": 0,
+    "steps": 87,
+    "initial_state_sha256": "9a60c3ce12b3d3cb7f980ffea6c7c6bee30a0704bc46c7f457e19686fe3ff037",
+    "mean_robot_reward": -724.5,
+    "shots": 129,
+    "same_tick_hits": 5
+  },
+  {
+    "name": "grpo-handcrafted-30008",
+    "recorded_equals_clean_equals_original": true,
+    "seed": 30008,
+    "win": 0,
+    "loss": 1,
+    "draw": 0,
+    "steps": 65,
+    "initial_state_sha256": "6d2d9df804aeebf95f928c419c522be287cf3a40c21f9985a1e011c14ef856c9",
+    "mean_robot_reward": -222.0,
+    "shots": 81,
+    "same_tick_hits": 13
+  },
+  {
+    "name": "grpo-handcrafted-30003",
+    "recorded_equals_clean_equals_original": true,
+    "seed": 30003,
+    "win": 1,
+    "loss": 0,
+    "draw": 0,
+    "steps": 56,
+    "initial_state_sha256": "9a60c3ce12b3d3cb7f980ffea6c7c6bee30a0704bc46c7f457e19686fe3ff037",
+    "mean_robot_reward": -191.0,
+    "shots": 109,
+    "same_tick_hits": 0
+  }
+]
